@@ -36,37 +36,37 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           aria-modal="true"
           aria-labelledby="project-modal-title"
         >
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="absolute inset-0 bg-ink/45 backdrop-blur-xs dark:bg-black/70"
+            className="absolute inset-0 bg-black/65 backdrop-blur-md"
           />
 
-          {/* Dialog panel */}
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.985 }}
+            initial={{ opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.985 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl"
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-border-strong bg-surface/95 shadow-2xl shadow-black/50 backdrop-blur-2xl"
           >
-            {/* Sticky modal header */}
-            <div className="flex items-start justify-between gap-4 border-b border-border bg-bg px-6 py-5">
+            {/* Header */}
+            <div className="flex items-start justify-between gap-4 border-b border-border bg-bg/70 px-6 py-5 sm:px-8">
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted tabular-nums">
                   <span>System {project.index}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="text-accent">{project.categoryLabel}</span>
+                  <span className="text-accent-hover">
+                    {project.categoryLabel}
+                  </span>
                   <span aria-hidden="true">·</span>
                   <span>{project.period}</span>
                 </div>
                 <h3
                   id="project-modal-title"
-                  className="mt-1.5 font-serif text-2xl font-medium tracking-[-0.015em] text-ink sm:text-3xl"
+                  className="mt-1.5 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
                 >
                   {project.title}
                 </h3>
@@ -79,22 +79,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close project details"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink-secondary transition-colors hover:border-border-strong hover:text-ink"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface-elevated text-ink-secondary transition-colors hover:border-border-strong hover:text-ink"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Scrollable body */}
-            <div className="space-y-6 overflow-y-auto px-6 py-6">
-              {/* Metrics strip */}
+            {/* Body */}
+            <div className="space-y-6 overflow-y-auto px-6 py-6 sm:px-8">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {project.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="rounded-lg border border-border bg-surface-muted/60 px-4 py-3"
+                    className="rounded-2xl border border-border bg-surface-elevated/80 px-4 py-3.5"
                   >
-                    <div className="font-mono text-base font-medium text-ink tabular-nums">
+                    <div className="font-display text-lg font-bold text-ink tabular-nums">
                       {m.value}
                     </div>
                     <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
@@ -104,7 +103,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 ))}
               </div>
 
-              {/* Problem statement */}
               <div>
                 <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-ink-muted">
                   Problem Context
@@ -114,7 +112,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </p>
               </div>
 
-              {/* Interactive architecture diagram */}
               <div>
                 <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.15em] text-ink-muted">
                   System Architecture
@@ -125,7 +122,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 />
               </div>
 
-              {/* Two-column engineering highlights & outcomes */}
               <div className="grid grid-cols-1 gap-6 border-t border-border pt-6 md:grid-cols-2">
                 <div>
                   <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-ink-muted">
@@ -137,7 +133,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         key={idx}
                         className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary"
                       >
-                        <span className="mt-1 font-mono text-[11px] font-medium text-accent">
+                        <span className="mt-0.5 font-mono text-[11px] font-medium text-accent-hover tabular-nums">
                           0{idx + 1}
                         </span>
                         <span>{note}</span>
@@ -157,7 +153,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary"
                       >
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-accent-cyan"
                           aria-hidden="true"
                         />
                         <span>{outcome}</span>
@@ -167,7 +163,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               </div>
 
-              {/* Tech stack */}
               <div className="border-t border-border pt-5">
                 <h4 className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.15em] text-ink-muted">
                   Technologies &amp; Domain
@@ -176,12 +171,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="rounded border border-border bg-surface-muted px-2.5 py-1 font-mono text-[11px] text-ink-secondary"
+                      className="rounded-full border border-border bg-surface-elevated px-3 py-1 font-mono text-[11px] text-ink-secondary"
                     >
                       {t}
                     </span>
                   ))}
-                  <span className="rounded border border-accent-border bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-accent">
+                  <span className="rounded-full border border-accent-border bg-accent-soft px-3 py-1 font-mono text-[11px] text-accent-hover">
                     {project.domain}
                   </span>
                 </div>

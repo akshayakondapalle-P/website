@@ -1,6 +1,6 @@
 # Kondapalle Akshaya — Portfolio
 
-Editorial AI Researcher portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**, optimized for zero-config deployment on **Vercel**.
+Modern dark-first obsidian-glass portfolio with geometric display typography (`Plus Jakarta Sans` + `Inter` + `JetBrains Mono`), electric indigo/cyan accents, interactive bento showcase, and a light mode toggle. Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**, optimized for zero-config deployment on **Vercel**.
 
 ## Local Development
 

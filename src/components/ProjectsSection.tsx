@@ -30,29 +30,26 @@ export function ProjectsSection() {
       : projects.filter((p) => p.category === id).length;
 
   return (
-    <section
-      id="projects"
-      className="border-b border-border bg-surface-muted/35"
-    >
+    <section id="projects" className="border-b border-border bg-bg">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
-        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-border pb-6 lg:flex-row lg:items-end">
+        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted tabular-nums">
-              03 / Selected Systems
-            </div>
-            <h2 className="heading-balance mt-2 font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl">
-              Research &amp; Engineering Work
+            <span className="inline-flex items-center rounded-full border border-accent-border bg-accent-soft px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-accent-hover">
+              Featured Work
+            </span>
+            <h2 className="heading-balance mt-4 font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-5xl">
+              Selected AI Systems
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-ink-secondary">
-              Select any system below to open a deep-dive with an interactive architecture schematic and validated metrics.
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-secondary">
+              Click any card to open its full architectural breakdown, interactive system schematic, and validated metrics.
             </p>
           </div>
 
-          {/* Segmented tactile filter bar with sliding active pill */}
+          {/* Floating rounded-full segmented filter pill bar */}
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="inline-flex flex-wrap gap-1 rounded-lg border border-border bg-surface p-1 shadow-2xs"
+            className="inline-flex flex-wrap gap-1 rounded-full border border-border bg-surface/80 p-1 backdrop-blur-md"
           >
             {projectCategories.map((cat) => {
               const isActive = activeCategory === cat.id;
@@ -63,7 +60,7 @@ export function ProjectsSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`relative inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive
                       ? "text-bg"
                       : "text-ink-secondary hover:text-ink"
@@ -72,8 +69,12 @@ export function ProjectsSection() {
                   {isActive && (
                     <motion.span
                       layoutId="project-filter-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-md bg-ink"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      className="absolute inset-0 rounded-full bg-ink"
                       aria-hidden="true"
                     />
                   )}
@@ -91,7 +92,7 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Project cards bento grid */}
+        {/* Modern Bento Grid */}
         <motion.div layout className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => {
@@ -104,13 +105,13 @@ export function ProjectsSection() {
                 <motion.article
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.24, ease: "easeOut" }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
                   className={isFeatured ? "md:col-span-2" : ""}
                 >
-                  <SpotlightCard className="group h-full rounded-xl">
+                  <SpotlightCard className="group h-full rounded-3xl">
                     <div
                       className={
                         isFeatured
@@ -118,7 +119,6 @@ export function ProjectsSection() {
                           : "flex h-full flex-col"
                       }
                     >
-                      {/* Clickable visual architectural preview */}
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
@@ -135,55 +135,50 @@ export function ProjectsSection() {
                         />
                       </button>
 
-                      {/* Card narrative body */}
                       <div
                         className={`flex flex-1 flex-col justify-between p-6 ${
-                          isFeatured ? "lg:col-span-6 lg:p-7" : ""
+                          isFeatured ? "lg:col-span-6 lg:p-8" : ""
                         }`}
                       >
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-2 font-mono text-[11px] text-ink-muted tabular-nums">
-                              <span className="font-medium text-accent">
+                            <span className="font-mono text-[11px] text-ink-muted tabular-nums">
+                              <span className="text-accent-hover">
                                 {project.index}
-                              </span>
-                              <span aria-hidden="true">/</span>
-                              <span>{project.categoryLabel}</span>
-                              <span aria-hidden="true">·</span>
-                              <span>{project.period}</span>
-                            </div>
-                            <span className="rounded-full border border-accent-border bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-medium whitespace-nowrap text-accent tabular-nums">
+                              </span>{" "}
+                              · {project.categoryLabel} · {project.period}
+                            </span>
+                            <span className="rounded-full border border-accent-border bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-medium whitespace-nowrap text-accent-hover tabular-nums">
                               {project.highlightMetric}
                             </span>
                           </div>
 
-                          <h3 className="mt-4 font-serif text-2xl font-medium tracking-tight text-ink transition-colors group-hover:text-accent">
+                          <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-ink transition-colors group-hover:text-accent-hover">
                             {project.title}
                           </h3>
-                          <div className="mt-1 text-xs font-medium text-ink-muted">
+                          <p className="mt-1 text-xs font-medium text-ink-muted">
                             {project.subtitle}
-                          </div>
-
+                          </p>
                           <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
                             {project.summary}
                           </p>
                         </div>
 
-                        <div className="mt-6 flex flex-col gap-4 border-t border-border pt-4 sm:flex-row sm:items-end sm:justify-between">
+                        <div className="mt-6 flex flex-col gap-4 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
                           <div className="flex flex-wrap gap-1.5">
                             {project.tech
-                              .slice(0, isFeatured ? 5 : 3)
+                              .slice(0, isFeatured ? 4 : 3)
                               .map((t) => (
                                 <span
                                   key={t}
-                                  className="rounded-md border border-border bg-bg px-2 py-0.5 font-mono text-[10px] text-ink-secondary"
+                                  className="rounded-full border border-border bg-surface-elevated/80 px-2.5 py-0.5 font-mono text-[10px] text-ink-secondary"
                                 >
                                   {t}
                                 </span>
                               ))}
-                            {project.tech.length > (isFeatured ? 5 : 3) && (
-                              <span className="rounded-md border border-border bg-bg px-2 py-0.5 font-mono text-[10px] text-ink-muted tabular-nums">
-                                +{project.tech.length - (isFeatured ? 5 : 3)}
+                            {project.tech.length > (isFeatured ? 4 : 3) && (
+                              <span className="rounded-full border border-border bg-surface-elevated/80 px-2 py-0.5 font-mono text-[10px] text-ink-muted tabular-nums">
+                                +{project.tech.length - (isFeatured ? 4 : 3)}
                               </span>
                             )}
                           </div>
@@ -191,7 +186,7 @@ export function ProjectsSection() {
                           <button
                             type="button"
                             onClick={() => setSelectedProject(project)}
-                            className="inline-flex shrink-0 items-center gap-1.5 self-start whitespace-nowrap rounded-md border border-border-strong bg-bg px-3 py-1.5 font-mono text-[11px] font-medium text-ink transition-colors hover:border-accent hover:bg-accent-soft hover:text-accent sm:self-auto"
+                            className="inline-flex shrink-0 items-center gap-1.5 self-start whitespace-nowrap rounded-full border border-border-strong bg-surface-elevated px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-hover sm:self-auto"
                           >
                             Inspect Architecture
                             <ArrowUpRight

@@ -14,13 +14,14 @@ export default function OpenGraphImage() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#FAFAF8",
+          background:
+            "radial-gradient(ellipse 70% 60% at 50% 0%, rgba(99,102,241,0.34), rgba(5,6,10,0) 70%), linear-gradient(180deg, #090C14 0%, #05060A 100%)",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
           fontFamily: "system-ui, -apple-system, sans-serif",
-          border: "1px solid #E5E3DC",
+          color: "#F8FAFC",
           position: "relative",
         }}
       >
@@ -30,24 +31,22 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderBottom: "1px solid #E5E3DC",
-            paddingBottom: "24px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <div
               style={{
-                width: "46px",
-                height: "46px",
-                borderRadius: "8px",
-                background: "#111318",
-                color: "#FAFAF8",
+                width: "44px",
+                height: "44px",
+                borderRadius: "12px",
+                background: "linear-gradient(135deg, #6366F1 0%, #38BDF8 100%)",
+                color: "#FFFFFF",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "20px",
-                fontWeight: 600,
-                letterSpacing: "0.08em",
+                fontSize: "18px",
+                fontWeight: 700,
+                letterSpacing: "0.06em",
               }}
             >
               KA
@@ -55,20 +54,19 @@ export default function OpenGraphImage() {
             <div
               style={{
                 fontSize: "18px",
-                color: "#475060",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
+                color: "#94A3B8",
+                fontWeight: 500,
               }}
             >
-              Editorial AI Portfolio
+              akshaya.ai · portfolio
             </div>
           </div>
           <div
             style={{
-              fontSize: "16px",
-              color: "#1D4ED8",
-              background: "#EFF6FF",
-              border: "1px solid #BFDBFE",
+              fontSize: "15px",
+              color: "#818CF8",
+              background: "rgba(99,102,241,0.16)",
+              border: "1px solid rgba(129,140,248,0.36)",
               padding: "8px 18px",
               borderRadius: "999px",
               fontWeight: 500,
@@ -79,54 +77,59 @@ export default function OpenGraphImage() {
         </div>
 
         {/* Center headline */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           <div
             style={{
               fontSize: "74px",
-              fontWeight: 600,
-              color: "#111318",
-              letterSpacing: "-0.03em",
-              lineHeight: 1.05,
+              fontWeight: 700,
+              color: "#F8FAFC",
+              letterSpacing: "-0.04em",
+              lineHeight: 1.04,
             }}
           >
             Kondapalle Akshaya
           </div>
           <div
             style={{
-              fontSize: "34px",
-              color: "#1D4ED8",
-              fontWeight: 500,
-              letterSpacing: "-0.01em",
+              fontSize: "38px",
+              background: "linear-gradient(90deg, #818CF8 0%, #38BDF8 100%)",
+              backgroundClip: "text",
+              color: "#818CF8",
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
             }}
           >
-            Generative AI &amp; Data Systems Engineer
+            Building Intelligent AI &amp; Data Systems.
           </div>
           <div
             style={{
-              fontSize: "22px",
-              color: "#475060",
-              maxWidth: "880px",
+              fontSize: "21px",
+              color: "#94A3B8",
+              maxWidth: "860px",
               lineHeight: 1.45,
+              marginTop: "6px",
             }}
           >
             Multi-LLM orchestration, RAG evaluation frameworks, multimodal generative models, and high-throughput DuckDB OLAP analytics.
           </div>
         </div>
 
-        {/* Bottom metric strip */}
+        {/* Bottom glass metric strip */}
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid #E5E3DC",
-            paddingTop: "24px",
+            background: "rgba(12,15,23,0.85)",
+            border: "1px solid rgba(255,255,255,0.1)",
+            borderRadius: "18px",
+            padding: "22px 32px",
           }}
         >
           {[
             { value: "9.08 / 10", label: "M.Tech CGPA" },
-            { value: "0.8758", label: "Medical BERTScore F1" },
-            { value: "86.28%", label: "AHNG-GAN Accuracy" },
-            { value: "3+ LLMs", label: "Production Routing" },
+            { value: "0.8758", label: "Medical F1" },
+            { value: "86.28%", label: "AHNG-GAN Acc" },
+            { value: "3+ LLMs", label: "Prod Routing" },
           ].map((item) => (
             <div
               key={item.label}
@@ -135,16 +138,16 @@ export default function OpenGraphImage() {
               <div
                 style={{
                   fontSize: "28px",
-                  fontWeight: 600,
-                  color: "#111318",
+                  fontWeight: 700,
+                  color: "#F8FAFC",
                 }}
               >
                 {item.value}
               </div>
               <div
                 style={{
-                  fontSize: "14px",
-                  color: "#5C6573",
+                  fontSize: "13px",
+                  color: "#64748B",
                   textTransform: "uppercase",
                   letterSpacing: "0.1em",
                 }}

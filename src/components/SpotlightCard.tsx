@@ -40,7 +40,7 @@ export function SpotlightCard({
       ref={ref}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`surface-card relative overflow-hidden ${className}`}
+      className={`glass-card relative overflow-hidden ${className}`}
       {...rest}
     >
       {spotlight && (

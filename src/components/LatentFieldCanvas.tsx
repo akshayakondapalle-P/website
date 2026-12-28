@@ -6,7 +6,7 @@ interface ManifoldPoint {
   x: number;
   y: number;
   z: number;
-  isAccent: boolean;
+  tone: "indigo" | "cyan" | "neutral";
   size: number;
 }
 
@@ -20,7 +20,7 @@ function createSeededRandom(seed: number) {
   };
 }
 
-function buildFibonacciSphere(count: number): ManifoldPoint[] {
+function buildSpherePoints(count: number): ManifoldPoint[] {
   const rand = createSeededRandom(2026);
   const points: ManifoldPoint[] = [];
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -29,21 +29,22 @@ function buildFibonacciSphere(count: number): ManifoldPoint[] {
     const y = 1 - (i / (count - 1)) * 2;
     const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
     const theta = goldenAngle * i;
-    const shell = 0.88 + rand() * 0.2;
+    const shell = 0.86 + rand() * 0.22;
+    const r = rand();
 
     points.push({
       x: Math.cos(theta) * radiusAtY * shell,
       y: y * shell,
       z: Math.sin(theta) * radiusAtY * shell,
-      isAccent: rand() > 0.58,
-      size: 1.2 + rand() * 1.4,
+      tone: r > 0.68 ? "cyan" : r > 0.34 ? "indigo" : "neutral",
+      size: 1.3 + rand() * 1.6,
     });
   }
 
   return points;
 }
 
-const MANIFOLD_POINTS = buildFibonacciSphere(132);
+const MANIFOLD_POINTS = buildSpherePoints(148);
 
 export function LatentFieldCanvas({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -62,7 +63,7 @@ export function LatentFieldCanvas({ className = "" }: { className?: string }) {
     let height = 0;
     let dpr = 1;
     let angleY = 0.45;
-    const angleX = 0.28;
+    const angleX = 0.3;
     let targetTiltX = 0;
     let targetTiltY = 0;
     let currentTiltX = 0;
@@ -87,12 +88,12 @@ export function LatentFieldCanvas({ className = "" }: { className?: string }) {
       if (width === 0 || height === 0) return;
       ctx.clearRect(0, 0, width, height);
 
-      const cx = width * 0.68;
-      const cy = height * 0.52;
-      const scale = Math.min(width * 0.3, height * 0.46);
+      const cx = width * 0.56;
+      const cy = height * 0.5;
+      const scale = Math.min(width * 0.28, height * 0.42);
 
       const ry = angleY + currentTiltX * 0.45;
-      const rx = angleX + currentTiltY * 0.32;
+      const rx = angleX + currentTiltY * 0.3;
 
       const cosY = Math.cos(ry);
       const sinY = Math.sin(ry);
@@ -103,12 +104,11 @@ export function LatentFieldCanvas({ className = "" }: { className?: string }) {
         px: number;
         py: number;
         depth: number;
-        isAccent: boolean;
+        tone: ManifoldPoint["tone"];
         size: number;
       }[] = [];
 
       for (const p of MANIFOLD_POINTS) {
-        // Rotate around Y then X
         const x1 = p.x * cosY - p.z * sinY;
         const z1 = p.x * sinY + p.z * cosY;
         const y1 = p.y * cosX - z1 * sinX;
@@ -119,35 +119,51 @@ export function LatentFieldCanvas({ className = "" }: { className?: string }) {
           px: cx + x1 * scale * perspective,
           py: cy + y1 * scale * perspective,
           depth: (z2 + 1.2) / 2.4,
-          isAccent: p.isAccent,
-          size: p.size * (0.72 + perspective * 0.28),
+          tone: p.tone,
+          size: p.size * (0.72 + perspective * 0.3),
         });
       }
 
-      // Subtle atmospheric halo behind the sphere
-      const halo = ctx.createRadialGradient(cx, cy, scale * 0.1, cx, cy, scale * 1.35);
+      // Luminous radial atmospheric glow
+      const halo = ctx.createRadialGradient(
+        cx,
+        cy,
+        scale * 0.08,
+        cx,
+        cy,
+        scale * 1.45
+      );
       if (isDark) {
-        halo.addColorStop(0, "rgba(59, 130, 246, 0.20)");
-        halo.addColorStop(1, "rgba(59, 130, 246, 0)");
+        halo.addColorStop(0, "rgba(99, 102, 241, 0.26)");
+        halo.addColorStop(0.55, "rgba(56, 189, 248, 0.1)");
+        halo.addColorStop(1, "rgba(5, 6, 10, 0)");
       } else {
-        halo.addColorStop(0, "rgba(29, 78, 216, 0.12)");
-        halo.addColorStop(1, "rgba(29, 78, 216, 0)");
+        halo.addColorStop(0, "rgba(79, 70, 229, 0.14)");
+        halo.addColorStop(0.55, "rgba(2, 132, 199, 0.06)");
+        halo.addColorStop(1, "rgba(248, 250, 252, 0)");
       }
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(cx, cy, scale * 1.35, 0, Math.PI * 2);
+      ctx.arc(cx, cy, scale * 1.45, 0, Math.PI * 2);
       ctx.fill();
 
-      // Delicate orbital meridian ring
+      // Delicate orbital rings
       ctx.strokeStyle = isDark
-        ? "rgba(96, 165, 250, 0.16)"
-        : "rgba(29, 78, 216, 0.12)";
+        ? "rgba(129, 140, 248, 0.2)"
+        : "rgba(79, 70, 229, 0.16)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.ellipse(cx, cy, scale * 1.04, scale * 0.34, -0.22, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, scale * 1.12, scale * 0.34, -0.22, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Nearest-neighbor synaptic filaments (front-ish subset for clarity)
+      ctx.strokeStyle = isDark
+        ? "rgba(56, 189, 248, 0.14)"
+        : "rgba(2, 132, 199, 0.12)";
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, scale * 1.02, scale * 0.32, 0.38, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Synaptic filaments between nearby front-facing points
       const maxDistSq = Math.pow(scale * 0.44, 2);
       for (let i = 0; i < projected.length; i += 2) {
         const a = projected[i];
@@ -159,11 +175,17 @@ export function LatentFieldCanvas({ className = "" }: { className?: string }) {
           const dy = a.py - b.py;
           const distSq = dx * dx + dy * dy;
           if (distSq < maxDistSq) {
-            const strength = (1 - distSq / maxDistSq) * Math.min(a.depth, b.depth);
-            ctx.strokeStyle = isDark
-              ? `rgba(96, 165, 250, ${(strength * 0.26).toFixed(3)})`
-              : `rgba(29, 78, 216, ${(strength * 0.2).toFixed(3)})`;
-            ctx.lineWidth = 0.75;
+            const strength =
+              (1 - distSq / maxDistSq) * Math.min(a.depth, b.depth);
+            ctx.strokeStyle =
+              a.tone === "cyan" || b.tone === "cyan"
+                ? isDark
+                  ? `rgba(56, 189, 248, ${(strength * 0.28).toFixed(3)})`
+                  : `rgba(2, 132, 199, ${(strength * 0.2).toFixed(3)})`
+                : isDark
+                  ? `rgba(129, 140, 248, ${(strength * 0.26).toFixed(3)})`
+                  : `rgba(79, 70, 229, ${(strength * 0.2).toFixed(3)})`;
+            ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(a.px, a.py);
             ctx.lineTo(b.px, b.py);
@@ -172,18 +194,22 @@ export function LatentFieldCanvas({ className = "" }: { className?: string }) {
         }
       }
 
-      // Depth-sorted particles
+      // Depth-sorted luminous nodes
       projected.sort((a, b) => a.depth - b.depth);
       for (const p of projected) {
-        const alpha = Math.max(0.14, Math.min(0.95, 0.16 + p.depth * 0.78));
-        if (p.isAccent) {
+        const alpha = Math.max(0.18, Math.min(0.98, 0.2 + p.depth * 0.8));
+        if (p.tone === "cyan") {
           ctx.fillStyle = isDark
-            ? `rgba(96, 165, 250, ${alpha.toFixed(3)})`
-            : `rgba(29, 78, 216, ${alpha.toFixed(3)})`;
+            ? `rgba(56, 189, 248, ${alpha.toFixed(3)})`
+            : `rgba(2, 132, 199, ${alpha.toFixed(3)})`;
+        } else if (p.tone === "indigo") {
+          ctx.fillStyle = isDark
+            ? `rgba(129, 140, 248, ${alpha.toFixed(3)})`
+            : `rgba(79, 70, 229, ${alpha.toFixed(3)})`;
         } else {
           ctx.fillStyle = isDark
-            ? `rgba(226, 232, 240, ${(alpha * 0.65).toFixed(3)})`
-            : `rgba(17, 19, 24, ${(alpha * 0.42).toFixed(3)})`;
+            ? `rgba(241, 245, 249, ${(alpha * 0.72).toFixed(3)})`
+            : `rgba(15, 23, 42, ${(alpha * 0.38).toFixed(3)})`;
         }
         ctx.beginPath();
         ctx.arc(p.px, p.py, p.size, 0, Math.PI * 2);
@@ -192,7 +218,7 @@ export function LatentFieldCanvas({ className = "" }: { className?: string }) {
     };
 
     const tick = () => {
-      angleY += 0.0028;
+      angleY += 0.003;
       currentTiltX += (targetTiltX - currentTiltX) * 0.06;
       currentTiltY += (targetTiltY - currentTiltY) * 0.06;
       drawFrame();

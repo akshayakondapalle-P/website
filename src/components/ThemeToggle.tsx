@@ -17,7 +17,7 @@ function getThemeSnapshot() {
 }
 
 function getServerThemeSnapshot() {
-  return false;
+  return true;
 }
 
 export function ThemeToggle() {
@@ -48,12 +48,12 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Light mode" : "Dark mode"}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink-secondary transition-colors hover:border-border-strong hover:text-ink"
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface-elevated/80 text-ink-secondary transition-colors hover:border-border-strong hover:text-ink"
     >
       {isDark ? (
-        <Sun className="h-4 w-4" aria-hidden="true" />
+        <Sun className="h-3.5 w-3.5" aria-hidden="true" />
       ) : (
-        <Moon className="h-4 w-4" aria-hidden="true" />
+        <Moon className="h-3.5 w-3.5" aria-hidden="true" />
       )}
     </button>
   );

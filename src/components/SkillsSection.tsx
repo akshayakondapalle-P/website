@@ -21,64 +21,68 @@ const pillarIcons: LucideIcon[] = [
   Terminal,
 ];
 
+const shortLabels = [
+  "GenAI & LLMs",
+  "Deep Learning",
+  "Data Science",
+  "Databases",
+  "Tools & Languages",
+];
+
 export function SkillsSection() {
   const [focusedIndex, setFocusedIndex] = useState<string>("all");
 
   return (
     <section id="capabilities" className="border-b border-border bg-bg">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
-        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-border pb-6 lg:flex-row lg:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted tabular-nums">
-              04 / Capabilities
-            </div>
-            <h2 className="heading-balance mt-2 font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl">
-              Technical Matrix
+            <span className="inline-flex items-center rounded-full border border-accent-border bg-accent-soft px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-accent-hover">
+              Tech Stack
+            </span>
+            <h2 className="heading-balance mt-4 font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-5xl">
+              Capabilities &amp; Tooling
             </h2>
           </div>
-          <p className="max-w-sm text-sm text-ink-secondary">
-            Depth across modern Generative AI infrastructure paired with disciplined statistical modeling and OLAP data engineering.
-          </p>
-        </div>
 
-        {/* Interactive pillar focus bar */}
-        <div
-          role="tablist"
-          aria-label="Highlight capability pillar"
-          className="mb-6 flex flex-wrap gap-1.5"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={focusedIndex === "all"}
-            onClick={() => setFocusedIndex("all")}
-            className={`rounded-md border px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
-              focusedIndex === "all"
-                ? "border-ink bg-ink text-bg"
-                : "border-border bg-surface text-ink-secondary hover:border-border-strong hover:text-ink"
-            }`}
+          <div
+            role="tablist"
+            aria-label="Highlight capability pillar"
+            className="inline-flex flex-wrap gap-1 rounded-full border border-border bg-surface/80 p-1 backdrop-blur-md"
           >
-            All Pillars
-          </button>
-          {skillPillars.map((pillar) => {
-            const isActive = focusedIndex === pillar.index;
-            return (
-              <button
-                key={pillar.index}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setFocusedIndex(pillar.index)}
-                className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
-                  isActive
-                    ? "border-accent bg-accent-soft text-accent"
-                    : "border-border bg-surface text-ink-secondary hover:border-border-strong hover:text-ink"
-                }`}
-              >
-                {pillar.title}
-              </button>
-            );
-          })}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={focusedIndex === "all"}
+              onClick={() => setFocusedIndex("all")}
+              className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                focusedIndex === "all"
+                  ? "bg-ink text-bg"
+                  : "text-ink-secondary hover:text-ink"
+              }`}
+            >
+              All
+            </button>
+            {skillPillars.map((pillar, idx) => {
+              const isActive = focusedIndex === pillar.index;
+              return (
+                <button
+                  key={pillar.index}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setFocusedIndex(pillar.index)}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                    isActive
+                      ? "bg-accent-soft text-accent-hover"
+                      : "text-ink-secondary hover:text-ink"
+                  }`}
+                >
+                  {shortLabels[idx] ?? pillar.title}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -91,7 +95,7 @@ export function SkillsSection() {
             return (
               <motion.div
                 key={pillar.title}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
@@ -104,39 +108,42 @@ export function SkillsSection() {
                     ? "md:col-span-2 lg:col-span-2"
                     : ""
                 } transition-opacity duration-200 ${
-                  isHighlighted ? "opacity-100" : "opacity-45"
+                  isHighlighted ? "opacity-100" : "opacity-35"
                 }`}
               >
                 <SpotlightCard
-                  className={`h-full rounded-xl p-6 ${
-                    isSelected ? "border-accent" : ""
+                  className={`h-full rounded-3xl p-6 ${
+                    isSelected ? "border-accent-border" : ""
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-accent-border bg-accent-soft text-accent">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-[11px] font-medium text-accent tabular-nums">
-                        {pillar.index}
-                      </span>
-                    </div>
-                    <span className="rounded border border-border bg-bg px-2 py-0.5 font-mono text-[10px] text-ink-muted tabular-nums">
-                      {String(pillar.skills.length).padStart(2, "0")} skills
+                    <span
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-sm"
+                      style={{
+                        background:
+                          idx % 2 === 0
+                            ? "linear-gradient(135deg, var(--accent) 0%, var(--accent-cyan) 100%)"
+                            : "linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent) 100%)",
+                      }}
+                    >
+                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                    </span>
+                    <span className="rounded-full border border-border bg-surface-elevated px-2.5 py-0.5 font-mono text-[10px] text-ink-muted tabular-nums">
+                      {String(pillar.skills.length).padStart(2, "0")} tools
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-serif text-xl font-medium text-ink">
+                  <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-ink">
                     {pillar.title}
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
                     {pillar.description}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
+                  <div className="mt-5 flex flex-wrap gap-1.5">
                     {pillar.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-md border border-border bg-bg px-2.5 py-1 text-xs text-ink-secondary transition-colors hover:border-accent-border hover:bg-accent-soft/60 hover:text-accent"
+                        className="rounded-full border border-border bg-surface-elevated/80 px-3 py-1 text-xs text-ink-secondary transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-hover"
                       >
                         {skill}
                       </span>

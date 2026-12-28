@@ -3,86 +3,67 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   Layer 1 · Primitive Palette Tokens
+   Light Theme (Crisp Daylight Mode — Toggleable)
    ========================================================================== */
 :root {
-  --primitive-paper-50: #FAFAF8;
-  --primitive-paper-100: #F3F2EE;
-  --primitive-paper-200: #E5E3DC;
-  --primitive-paper-300: #D0CDC3;
-  --primitive-white: #FFFFFF;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-muted: #F1F5F9;
+  --ink: #090D16;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --accent: #4F46E5;
+  --accent-cyan: #0284C7;
+  --accent-hover: #4338CA;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-border: rgba(79, 70, 229, 0.28);
 
-  --primitive-ink-950: #0B0E14;
-  --primitive-ink-900: #111318;
-  --primitive-ink-850: #121722;
-  --primitive-ink-800: #161D2B;
-  --primitive-ink-750: #181F2E;
-  --primitive-ink-700: #232B3B;
-  --primitive-ink-600: #313C52;
-  --primitive-slate-600: #475060;
-  --primitive-slate-500: #5C6573;
-  --primitive-slate-400: #8A94A8;
-  --primitive-slate-300: #B4BCD0;
-  --primitive-slate-100: #F3F4F6;
-
-  --primitive-cobalt-700: #1E40AF;
-  --primitive-cobalt-600: #1D4ED8;
-  --primitive-cobalt-500: #3B82F6;
-  --primitive-cobalt-400: #60A5FA;
-  --primitive-cobalt-200: #BFDBFE;
-  --primitive-cobalt-50: #EFF6FF;
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --card-highlight: rgba(255, 255, 255, 0.92);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -16px rgba(15, 23, 42, 0.1);
+  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 20px 44px -18px rgba(79, 70, 229, 0.18);
+  --spotlight: rgba(79, 70, 229, 0.09);
+  --ambient-glow: rgba(79, 70, 229, 0.12);
+  --ambient-cyan: rgba(2, 132, 199, 0.09);
+  --hero-grad-from: #090D16;
+  --hero-grad-to: #334155;
+  --accent-grad-from: #4F46E5;
+  --accent-grad-to: #0284C7;
 }
 
 /* ==========================================================================
-   Layer 2 · Semantic Theme Tokens (Light-First Editorial Ink & Cobalt)
+   Dark Theme (Default — Carbon Obsidian Glass & Electric Indigo/Cyan)
    ========================================================================== */
-:root {
-  --bg: var(--primitive-paper-50);
-  --surface: var(--primitive-white);
-  --surface-elevated: var(--primitive-white);
-  --surface-muted: var(--primitive-paper-100);
-  --ink: var(--primitive-ink-900);
-  --ink-secondary: var(--primitive-slate-600);
-  --ink-muted: var(--primitive-slate-500);
-  --border: var(--primitive-paper-200);
-  --border-strong: var(--primitive-paper-300);
-  --accent: var(--primitive-cobalt-600);
-  --accent-hover: var(--primitive-cobalt-700);
-  --accent-soft: var(--primitive-cobalt-50);
-  --accent-border: var(--primitive-cobalt-200);
-
-  /* Layer 3 · Elevation, Highlight & Atmospheric Tokens */
-  --grid-line: rgba(17, 19, 24, 0.045);
-  --dot-color: rgba(17, 19, 24, 0.14);
-  --card-highlight: rgba(255, 255, 255, 0.9);
-  --shadow-card: 0 1px 2px rgba(17, 19, 24, 0.04), 0 8px 24px -12px rgba(17, 19, 24, 0.06);
-  --shadow-card-hover: 0 2px 6px rgba(17, 19, 24, 0.05), 0 16px 36px -16px rgba(29, 78, 216, 0.14);
-  --spotlight: rgba(29, 78, 216, 0.085);
-  --ambient-glow: rgba(29, 78, 216, 0.08);
-}
-
 .dark {
-  --bg: var(--primitive-ink-950);
-  --surface: var(--primitive-ink-850);
-  --surface-elevated: var(--primitive-ink-800);
-  --surface-muted: var(--primitive-ink-750);
-  --ink: var(--primitive-slate-100);
-  --ink-secondary: var(--primitive-slate-300);
-  --ink-muted: var(--primitive-slate-400);
-  --border: var(--primitive-ink-700);
-  --border-strong: var(--primitive-ink-600);
-  --accent: var(--primitive-cobalt-500);
-  --accent-hover: var(--primitive-cobalt-400);
-  --accent-soft: rgba(59, 130, 246, 0.14);
-  --accent-border: rgba(59, 130, 246, 0.36);
+  --bg: #05060A;
+  --surface: #0C0F17;
+  --surface-elevated: #121724;
+  --surface-muted: #141926;
+  --ink: #F8FAFC;
+  --ink-secondary: #94A3B8;
+  --ink-muted: #64748B;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #6366F1;
+  --accent-cyan: #38BDF8;
+  --accent-hover: #818CF8;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+  --accent-border: rgba(129, 140, 248, 0.34);
 
-  --grid-line: rgba(243, 244, 246, 0.045);
-  --dot-color: rgba(243, 244, 246, 0.15);
-  --card-highlight: rgba(255, 255, 255, 0.06);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
-  --shadow-card-hover: 0 4px 10px rgba(0, 0, 0, 0.45), 0 20px 44px -16px rgba(59, 130, 246, 0.22);
-  --spotlight: rgba(59, 130, 246, 0.15);
-  --ambient-glow: rgba(59, 130, 246, 0.16);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --card-highlight: rgba(255, 255, 255, 0.07);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 36px -18px rgba(0, 0, 0, 0.8);
+  --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.6), 0 24px 52px -20px rgba(99, 102, 241, 0.28);
+  --spotlight: rgba(99, 102, 241, 0.18);
+  --ambient-glow: rgba(99, 102, 241, 0.24);
+  --ambient-cyan: rgba(56, 189, 248, 0.14);
+  --hero-grad-from: #FFFFFF;
+  --hero-grad-to: #94A3B8;
+  --accent-grad-from: #818CF8;
+  --accent-grad-to: #38BDF8;
 }
 
 @theme inline {
@@ -96,10 +77,11 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
+  --color-accent-cyan: var(--accent-cyan);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-accent-border: var(--accent-border);
-  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
+  --font-display: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -120,51 +102,67 @@ body {
 }
 
 /* ==========================================================================
-   Architectural Textures & Elevated Surface Utilities
+   Modern Glass Surfaces, Gradients & Atmospheric Backdrops
    ========================================================================== */
-.editorial-grid {
+.glass-card {
+  background-color: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card);
+  transition: border-color 220ms ease, box-shadow 260ms ease, background-color 220ms ease, transform 220ms ease;
+}
+
+.glass-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card-hover);
+}
+
+.bg-grid-modern {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-size: 48px 48px;
 }
 
-.editorial-dots {
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-  background-size: 20px 20px;
+.mask-radial-fade {
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 24%, #000 18%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 24%, #000 18%, transparent 100%);
 }
 
-.hero-mask {
-  mask-image: radial-gradient(ellipse 75% 75% at 62% 35%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 62% 35%, #000 35%, transparent 100%);
+.bg-aurora {
+  background:
+    radial-gradient(ellipse 58% 48% at 50% 0%, var(--ambient-glow), transparent 70%),
+    radial-gradient(ellipse 40% 34% at 72% 16%, var(--ambient-cyan), transparent 72%);
 }
 
-.surface-card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card);
-  transition: border-color 220ms ease, box-shadow 260ms ease, transform 220ms ease, background-color 220ms ease;
+.text-gradient-hero {
+  background: linear-gradient(180deg, var(--hero-grad-from) 0%, var(--hero-grad-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.surface-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card-hover);
+.text-gradient-accent {
+  background: linear-gradient(110deg, var(--accent-grad-from) 0%, var(--accent-grad-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .heading-balance {
   text-wrap: balance;
 }
 
-/* Spotlight radial sheen driven by CSS custom properties */
 .spotlight-overlay {
   background: radial-gradient(
-    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    440px circle at var(--spot-x, 50%) var(--spot-y, 50%),
     var(--spotlight),
     transparent 65%
   );
 }
 
-/* Subtle Pure-CSS Ambient Motion */
+/* Subtle pure-CSS motion */
 @keyframes beam-flow {
   0% {
     stroke-dashoffset: 36;
@@ -183,34 +181,13 @@ body {
   }
 }
 
-@keyframes scan-line {
-  0% {
-    transform: translateY(-10%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.7;
-  }
-  80% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(110%);
-    opacity: 0;
-  }
-}
-
 .animate-beam-flow {
   stroke-dasharray: 4 5;
   animation: beam-flow 1.8s linear infinite;
 }
 
 .animate-pulse-soft {
-  animation: pulse-soft 2.8s ease-in-out infinite;
-}
-
-.animate-scan-line {
-  animation: scan-line 3.4s ease-in-out infinite;
+  animation: pulse-soft 2.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -221,20 +198,17 @@ body {
     transition: none;
   }
   .animate-beam-flow,
-  .animate-pulse-soft,
-  .animate-scan-line {
+  .animate-pulse-soft {
     animation: none;
   }
 }
 
-/* Crisp accessible focus ring */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-hover);
   outline-offset: 2px;
 }
 
-/* Subtle custom selection matching academic cobalt */
 ::selection {
   background-color: var(--accent-soft);
-  color: var(--accent);
+  color: var(--ink);
 }

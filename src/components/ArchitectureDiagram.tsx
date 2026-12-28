@@ -533,18 +533,18 @@ export function ArchitectureDiagram({ diagramId }: { diagramId: DiagramId }) {
   const isRl = diagramId === "rl-engine";
 
   return (
-    <div className="rounded-lg border border-border bg-bg p-4">
+    <div className="rounded-2xl border border-border bg-bg/80 p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-muted">
           Interactive System Schematic · Click a stage to inspect
         </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-accent">
-          <span className="h-2 w-2 rounded-sm border border-accent bg-accent-soft" />
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-accent-cyan">
+          <span className="h-2 w-2 rounded-sm border border-accent-cyan bg-accent-soft" />
           Core Innovation Stage
         </span>
       </div>
 
-      <div className="editorial-grid overflow-x-auto rounded-md border border-border bg-surface px-2 py-3">
+      <div className="bg-grid-modern overflow-x-auto rounded-xl border border-border bg-surface px-2 py-3">
         <svg
           viewBox={isRl ? "0 0 760 182" : "0 0 760 196"}
           className="h-auto w-full min-w-[640px]"
@@ -572,7 +572,7 @@ export function ArchitectureDiagram({ diagramId }: { diagramId: DiagramId }) {
               markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent)" />
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent-cyan)" />
             </marker>
           </defs>
 
@@ -586,7 +586,7 @@ export function ArchitectureDiagram({ diagramId }: { diagramId: DiagramId }) {
                   <path
                     d={d}
                     fill="none"
-                    stroke="var(--accent)"
+                    stroke="var(--accent-cyan)"
                     strokeWidth="1.5"
                     strokeDasharray="4 4"
                     markerEnd={`url(#arrow-accent-${diagramId})`}
@@ -596,7 +596,7 @@ export function ArchitectureDiagram({ diagramId }: { diagramId: DiagramId }) {
                       x={(edge.from[0] + edge.to[0]) / 2}
                       y={midY + 14}
                       textAnchor="middle"
-                      fill="var(--accent)"
+                      fill="var(--accent-cyan)"
                       fontFamily="var(--font-mono)"
                       fontSize="10"
                     >
@@ -629,7 +629,7 @@ export function ArchitectureDiagram({ diagramId }: { diagramId: DiagramId }) {
                 ? "var(--accent-soft)"
                 : "var(--bg)";
             const stroke = isSelected
-              ? "var(--accent)"
+              ? "var(--accent-cyan)"
               : node.core
                 ? "var(--accent-border)"
                 : "var(--border-strong)";
@@ -690,7 +690,7 @@ export function ArchitectureDiagram({ diagramId }: { diagramId: DiagramId }) {
                   x={cx}
                   y={cy + 13}
                   textAnchor="middle"
-                  fill={node.core ? "var(--accent)" : "var(--ink-muted)"}
+                  fill={node.core ? "var(--accent-cyan)" : "var(--ink-muted)"}
                   fontFamily="var(--font-mono)"
                   fontSize="9.25"
                 >
@@ -703,13 +703,13 @@ export function ArchitectureDiagram({ diagramId }: { diagramId: DiagramId }) {
       </div>
 
       {/* Live Inspector Caption */}
-      <div className="mt-3 rounded-md border border-border bg-surface px-4 py-3">
+      <div className="mt-3 rounded-xl border border-border bg-surface-elevated/85 px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="font-mono text-[11px] font-medium text-accent">
+          <div className="font-mono text-[11px] font-medium text-accent-hover">
             {activeNode.inspector.stage}
           </div>
           {activeNode.inspector.spec && (
-            <span className="rounded border border-border bg-surface-muted px-2 py-0.5 font-mono text-[10px] text-ink-secondary">
+            <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] text-ink-secondary">
               {activeNode.inspector.spec}
             </span>
           )}

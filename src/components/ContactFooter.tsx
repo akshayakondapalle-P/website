@@ -3,7 +3,6 @@
 import { ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
 import { useState } from "react";
 import { profile } from "@/data/portfolio";
-import { SpotlightCard } from "./SpotlightCard";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -47,137 +46,105 @@ export function ContactFooter() {
   return (
     <footer id="contact" className="bg-bg">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
-        <SpotlightCard className="rounded-2xl">
-          <div className="editorial-dots relative p-7 sm:p-10 lg:p-12">
-            {/* Ambient radial glow in top corner */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full blur-3xl"
-              style={{ background: "var(--ambient-glow)" }}
-            />
+        {/* Dramatic Aurora Closing CTA Banner */}
+        <div className="glass-card relative overflow-hidden rounded-3xl px-6 py-16 text-center sm:px-12 sm:py-20">
+          {/* Upward aurora horizon glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 65% 55% at 50% 108%, var(--ambient-glow), transparent 70%), radial-gradient(ellipse 45% 40% at 50% 102%, var(--ambient-cyan), transparent 70%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="bg-grid-modern mask-radial-fade pointer-events-none absolute inset-0 opacity-60"
+          />
 
-            <div className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-7">
-                <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted tabular-nums">
-                  06 / Contact
-                </div>
-                <h2 className="heading-balance mt-3 font-serif text-3xl font-medium leading-[1.1] tracking-tight text-ink sm:text-5xl">
-                  Let&apos;s build{" "}
-                  <span className="italic text-accent">grounded</span> AI &amp;
-                  data systems together.
-                </h2>
-                <p className="mt-4 max-w-lg text-sm leading-relaxed text-ink-secondary sm:text-base">
-                  Available for Generative AI Engineering, Applied ML, and Data
-                  Analytics internships or full-time opportunities. Reach out
-                  directly via email or connect on LinkedIn and GitHub.
-                </p>
+          <div className="relative z-10 mx-auto max-w-2xl">
+            <span className="inline-flex items-center rounded-full border border-accent-border bg-accent-soft px-3.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-accent-hover">
+              Get In Touch
+            </span>
 
-                {/* Primary email actions */}
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="inline-flex items-center gap-2 rounded-md border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-bg shadow-sm transition-colors hover:border-accent hover:bg-accent"
-                  >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    {profile.email}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="inline-flex items-center gap-2 rounded-md border border-border-strong bg-surface px-4 py-2.5 font-mono text-xs text-ink-secondary transition-colors hover:border-accent hover:text-accent"
-                  >
-                    {copied ? (
-                      <>
-                        <Check
-                          className="h-3.5 w-3.5 text-accent"
-                          aria-hidden="true"
-                        />
-                        <span className="text-accent">Copied to clipboard</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Copy Address</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
+            <h2 className="heading-balance font-display mt-5 text-4xl font-bold leading-[1.06] tracking-[-0.035em] text-ink sm:text-5xl lg:text-6xl">
+              Let&apos;s build{" "}
+              <span className="text-gradient-accent">what&apos;s next.</span>
+            </h2>
 
-              {/* Profile & Resume Cards */}
-              <div className="space-y-3 lg:col-span-5">
+            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ink-secondary sm:text-base">
+              Open to Generative AI Engineering, Applied ML, and Data Analytics internships or full-time opportunities.
+            </p>
+
+            {/* Primary CTA buttons */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-bg shadow-lg shadow-black/20 transition-opacity hover:opacity-90"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                {profile.email}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface-elevated/85 px-5 py-3 font-mono text-xs text-ink-secondary backdrop-blur-md transition-colors hover:border-accent-border hover:text-ink"
+              >
+                {copied ? (
+                  <>
+                    <Check
+                      className="h-3.5 w-3.5 text-emerald-500"
+                      aria-hidden="true"
+                    />
+                    <span className="text-emerald-500">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Copy Address</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* Social + Dual-Track Resume Pills */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated/80 px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-accent-border hover:text-ink"
+              >
+                <LinkedInIcon className="h-3.5 w-3.5 text-accent-hover" />
+                LinkedIn
+                <ArrowUpRight className="h-3 w-3 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated/80 px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-accent-border hover:text-ink"
+              >
+                <GitHubIcon className="h-3.5 w-3.5 text-accent-hover" />
+                GitHub
+                <ArrowUpRight className="h-3 w-3 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+              </a>
+              {profile.resumes.map((resume) => (
                 <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-lg border border-border bg-surface/95 px-5 py-4 transition-colors hover:border-accent"
+                  key={resume.id}
+                  href={resume.href}
+                  download={resume.filename}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated/80 px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-accent-border hover:text-accent-hover"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-accent-border bg-accent-soft text-accent">
-                      <LinkedInIcon className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <div className="text-sm font-medium text-ink">
-                        LinkedIn
-                      </div>
-                      <div className="font-mono text-[11px] text-ink-muted">
-                        {profile.linkedinHandle}
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-                    aria-hidden="true"
-                  />
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  {resume.shortLabel} PDF
                 </a>
-
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-lg border border-border bg-surface/95 px-5 py-4 transition-colors hover:border-accent"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-accent-border bg-accent-soft text-accent">
-                      <GitHubIcon className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <div className="text-sm font-medium text-ink">GitHub</div>
-                      <div className="font-mono text-[11px] text-ink-muted">
-                        {profile.githubHandle}
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-                    aria-hidden="true"
-                  />
-                </a>
-
-                <div className="rounded-lg border border-border bg-surface/95 p-4">
-                  <div className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
-                    Direct Resume Downloads
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {profile.resumes.map((resume) => (
-                      <a
-                        key={resume.id}
-                        href={resume.href}
-                        download={resume.filename}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-bg px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:bg-accent-soft hover:text-accent"
-                      >
-                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                        {resume.shortLabel} PDF
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
-        </SpotlightCard>
+        </div>
 
-        {/* Bottom colophon */}
+        {/* Ultra-clean minimal footer colophon */}
         <div className="mt-10 flex flex-col justify-between gap-3 font-mono text-[11px] text-ink-muted sm:flex-row sm:items-center">
           <div>
             © 2026 {profile.name} · {profile.location}
