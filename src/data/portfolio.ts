@@ -80,8 +80,8 @@ export const profile = {
   email: "akshayakondapalle@gmail.com",
   github: "https://github.com/KAkshaya21",
   githubHandle: "github.com/KAkshaya21",
-  linkedin: "https://www.linkedin.com/in/kondapalle-akshaya",
-  linkedinHandle: "linkedin.com/in/kondapalle-akshaya",
+  linkedin: "https://www.linkedin.com/in/kondapalle-akshaya-b735922b4/",
+  linkedinHandle: "linkedin.com/in/kondapalle-akshaya-b735922b4",
   tagline:
     "Architecting resilient multi-LLM orchestration engines, RAG evaluation frameworks, multimodal generative models, and high-throughput analytics platforms.",
   availability: "Open to Generative AI, ML & Data Engineering roles",
