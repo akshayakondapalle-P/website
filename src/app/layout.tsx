@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     "PyTorch",
     "SRM University-AP",
   ],
-  authors: [{ name: "Kondapalle Akshaya", url: "https://github.com/KAkshaya21" }],
+  authors: [{ name: "Kondapalle Akshaya" }],
   openGraph: {
     title: "Kondapalle Akshaya — Generative AI & Data Systems Engineer",
     description:
@@ -58,23 +58,6 @@ export const metadata: Metadata = {
     title: "Kondapalle Akshaya — Generative AI & Data Systems Engineer",
     description:
       "Architecting multi-LLM orchestration engines, RAG evaluation pipelines, multimodal generative models, and high-throughput analytics platforms.",
-  },
-};
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Kondapalle Akshaya",
-  jobTitle: "Generative AI & Data Systems Engineer",
-  email: "mailto:akshayakondapalle@gmail.com",
-  url: siteUrl,
-  sameAs: [
-    "https://github.com/KAkshaya21",
-    "https://www.linkedin.com/in/kondapalle-akshaya",
-  ],
-  affiliation: {
-    "@type": "CollegeOrUniversity",
-    name: "SRM University-AP",
   },
 };
 
@@ -102,10 +85,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
       </head>
       <body className="min-h-screen bg-bg text-ink antialiased overflow-x-clip">
         <MotionProvider>{children}</MotionProvider>

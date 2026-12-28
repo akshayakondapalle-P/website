@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import {
-  profile,
   projectCategories,
   projects,
   type ProjectCategory,
@@ -12,7 +11,6 @@ import {
 } from "@/data/portfolio";
 import { ProjectModal } from "./ProjectModal";
 import { ProjectVisualPreview } from "./ProjectVisualPreview";
-import { GitHubIcon } from "./SocialIcons";
 import { SpotlightCard } from "./SpotlightCard";
 
 export function ProjectsSection() {
@@ -205,22 +203,6 @@ export function ProjectsSection() {
             })}
           </AnimatePresence>
         </motion.div>
-
-        <div className="mt-10 flex justify-center">
-          <a
-            href={`${profile.github}?tab=repositories`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/80 px-5 py-2.5 text-xs font-medium text-ink-secondary backdrop-blur-md transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-ink"
-          >
-            <GitHubIcon className="h-3.5 w-3.5 text-accent-hover" />
-            <span>Explore more code on {profile.githubHandle}</span>
-            <ArrowUpRight
-              className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </a>
-        </div>
       </div>
 
       <ProjectModal

@@ -1,11 +1,10 @@
 "use client";
 
-import { Download, Mail, Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { ResumeMenu } from "./ResumeMenu";
-import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navLinks = [
@@ -104,27 +103,7 @@ export function Navbar() {
           </nav>
 
           {/* Right actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub profile (opens in new tab)"
-              title={profile.githubHandle}
-              className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface-elevated/80 text-ink-secondary transition-colors hover:border-border-strong hover:text-ink lg:inline-flex"
-            >
-              <GitHubIcon className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile (opens in new tab)"
-              title={profile.linkedinHandle}
-              className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface-elevated/80 text-ink-secondary transition-colors hover:border-border-strong hover:text-ink lg:inline-flex"
-            >
-              <LinkedInIcon className="h-3.5 w-3.5" />
-            </a>
+          <div className="flex items-center gap-2">
             <div className="hidden sm:block">
               <ResumeMenu variant="compact" align="right" />
             </div>
@@ -184,41 +163,6 @@ export function Navbar() {
                   Contact
                 </a>
                 <div className="mt-2 border-t border-border pt-2.5">
-                  <div className="px-3 pb-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
-                    Profiles
-                  </div>
-                  <div className="flex flex-wrap gap-2 px-3 pb-2">
-                    <a
-                      href={profile.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setMobileOpen(false)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink-secondary hover:border-accent-border hover:text-ink"
-                    >
-                      <GitHubIcon className="h-3.5 w-3.5 text-accent-hover" />
-                      GitHub
-                    </a>
-                    <a
-                      href={profile.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setMobileOpen(false)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink-secondary hover:border-accent-border hover:text-ink"
-                    >
-                      <LinkedInIcon className="h-3.5 w-3.5 text-accent-hover" />
-                      LinkedIn
-                    </a>
-                    <a
-                      href={`mailto:${profile.email}`}
-                      onClick={() => setMobileOpen(false)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink-secondary hover:border-accent-border hover:text-ink"
-                    >
-                      <Mail className="h-3.5 w-3.5 text-accent-hover" aria-hidden="true" />
-                      Email
-                    </a>
-                  </div>
-                </div>
-                <div className="border-t border-border pt-2.5">
                   <div className="px-3 pb-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
                     Download Resumes
                   </div>
