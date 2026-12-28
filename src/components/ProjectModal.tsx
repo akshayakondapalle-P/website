@@ -52,7 +52,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.985 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-border-strong bg-surface shadow-2xl"
+            className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl"
           >
             {/* Sticky modal header */}
             <div className="flex items-start justify-between gap-4 border-b border-border bg-bg px-6 py-5">
@@ -94,7 +94,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     key={m.label}
                     className="rounded-lg border border-border bg-surface-muted/60 px-4 py-3"
                   >
-                    <div className="font-mono text-base font-medium text-ink">
+                    <div className="font-mono text-base font-medium text-ink tabular-nums">
                       {m.value}
                     </div>
                     <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">

@@ -2,41 +2,93 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ==========================================================================
+   Layer 1 · Primitive Palette Tokens
+   ========================================================================== */
 :root {
-  --bg: #FAFAF8;
-  --surface: #FFFFFF;
-  --surface-muted: #F3F2EE;
-  --ink: #111318;
-  --ink-secondary: #475060;
-  --ink-muted: #5C6573;
-  --border: #E5E3DC;
-  --border-strong: #D0CDC3;
-  --accent: #1D4ED8;
-  --accent-hover: #1E40AF;
-  --accent-soft: #EFF6FF;
-  --accent-border: #BFDBFE;
+  --primitive-paper-50: #FAFAF8;
+  --primitive-paper-100: #F3F2EE;
+  --primitive-paper-200: #E5E3DC;
+  --primitive-paper-300: #D0CDC3;
+  --primitive-white: #FFFFFF;
+
+  --primitive-ink-950: #0B0E14;
+  --primitive-ink-900: #111318;
+  --primitive-ink-850: #121722;
+  --primitive-ink-800: #161D2B;
+  --primitive-ink-750: #181F2E;
+  --primitive-ink-700: #232B3B;
+  --primitive-ink-600: #313C52;
+  --primitive-slate-600: #475060;
+  --primitive-slate-500: #5C6573;
+  --primitive-slate-400: #8A94A8;
+  --primitive-slate-300: #B4BCD0;
+  --primitive-slate-100: #F3F4F6;
+
+  --primitive-cobalt-700: #1E40AF;
+  --primitive-cobalt-600: #1D4ED8;
+  --primitive-cobalt-500: #3B82F6;
+  --primitive-cobalt-400: #60A5FA;
+  --primitive-cobalt-200: #BFDBFE;
+  --primitive-cobalt-50: #EFF6FF;
+}
+
+/* ==========================================================================
+   Layer 2 · Semantic Theme Tokens (Light-First Editorial Ink & Cobalt)
+   ========================================================================== */
+:root {
+  --bg: var(--primitive-paper-50);
+  --surface: var(--primitive-white);
+  --surface-elevated: var(--primitive-white);
+  --surface-muted: var(--primitive-paper-100);
+  --ink: var(--primitive-ink-900);
+  --ink-secondary: var(--primitive-slate-600);
+  --ink-muted: var(--primitive-slate-500);
+  --border: var(--primitive-paper-200);
+  --border-strong: var(--primitive-paper-300);
+  --accent: var(--primitive-cobalt-600);
+  --accent-hover: var(--primitive-cobalt-700);
+  --accent-soft: var(--primitive-cobalt-50);
+  --accent-border: var(--primitive-cobalt-200);
+
+  /* Layer 3 · Elevation, Highlight & Atmospheric Tokens */
   --grid-line: rgba(17, 19, 24, 0.045);
+  --dot-color: rgba(17, 19, 24, 0.14);
+  --card-highlight: rgba(255, 255, 255, 0.9);
+  --shadow-card: 0 1px 2px rgba(17, 19, 24, 0.04), 0 8px 24px -12px rgba(17, 19, 24, 0.06);
+  --shadow-card-hover: 0 2px 6px rgba(17, 19, 24, 0.05), 0 16px 36px -16px rgba(29, 78, 216, 0.14);
+  --spotlight: rgba(29, 78, 216, 0.085);
+  --ambient-glow: rgba(29, 78, 216, 0.08);
 }
 
 .dark {
-  --bg: #0B0E14;
-  --surface: #121722;
-  --surface-muted: #181F2E;
-  --ink: #F3F4F6;
-  --ink-secondary: #B4BCD0;
-  --ink-muted: #8A94A8;
-  --border: #232B3B;
-  --border-strong: #313C52;
-  --accent: #3B82F6;
-  --accent-hover: #60A5FA;
+  --bg: var(--primitive-ink-950);
+  --surface: var(--primitive-ink-850);
+  --surface-elevated: var(--primitive-ink-800);
+  --surface-muted: var(--primitive-ink-750);
+  --ink: var(--primitive-slate-100);
+  --ink-secondary: var(--primitive-slate-300);
+  --ink-muted: var(--primitive-slate-400);
+  --border: var(--primitive-ink-700);
+  --border-strong: var(--primitive-ink-600);
+  --accent: var(--primitive-cobalt-500);
+  --accent-hover: var(--primitive-cobalt-400);
   --accent-soft: rgba(59, 130, 246, 0.14);
-  --accent-border: rgba(59, 130, 246, 0.35);
+  --accent-border: rgba(59, 130, 246, 0.36);
+
   --grid-line: rgba(243, 244, 246, 0.045);
+  --dot-color: rgba(243, 244, 246, 0.15);
+  --card-highlight: rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 4px 10px rgba(0, 0, 0, 0.45), 0 20px 44px -16px rgba(59, 130, 246, 0.22);
+  --spotlight: rgba(59, 130, 246, 0.15);
+  --ambient-glow: rgba(59, 130, 246, 0.16);
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-surface-muted: var(--surface-muted);
   --color-ink: var(--ink);
   --color-ink-secondary: var(--ink-secondary);
@@ -64,7 +116,101 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 200ms ease, color 200ms ease;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+/* ==========================================================================
+   Architectural Textures & Elevated Surface Utilities
+   ========================================================================== */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.editorial-dots {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.hero-mask {
+  mask-image: radial-gradient(ellipse 75% 75% at 62% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 62% 35%, #000 35%, transparent 100%);
+}
+
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card);
+  transition: border-color 220ms ease, box-shadow 260ms ease, transform 220ms ease, background-color 220ms ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card-hover);
+}
+
+.heading-balance {
+  text-wrap: balance;
+}
+
+/* Spotlight radial sheen driven by CSS custom properties */
+.spotlight-overlay {
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spotlight),
+    transparent 65%
+  );
+}
+
+/* Subtle Pure-CSS Ambient Motion */
+@keyframes beam-flow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+.animate-beam-flow {
+  stroke-dasharray: 4 5;
+  animation: beam-flow 1.8s linear infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.8s ease-in-out infinite;
+}
+
+.animate-scan-line {
+  animation: scan-line 3.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -74,13 +220,11 @@ body {
   body {
     transition: none;
   }
-}
-
-.editorial-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
+  .animate-beam-flow,
+  .animate-pulse-soft,
+  .animate-scan-line {
+    animation: none;
+  }
 }
 
 /* Crisp accessible focus ring */
