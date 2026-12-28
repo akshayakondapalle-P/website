@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kondapalle Akshaya — Portfolio
 
-## Getting Started
+Editorial AI Researcher portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**, optimized for zero-config deployment on **Vercel**.
 
-First, run the development server:
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding Final Resume PDFs
 
-## Learn More
+The dual-track resume menus in the header, hero, and footer are wired to these two static paths:
 
-To learn more about Next.js, take a look at the following resources:
+- `public/resumes/akshaya-genai-resume.pdf` — Generative AI & ML Resume
+- `public/resumes/akshaya-data-analytics-resume.pdf` — Data Science & Analytics Resume
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Drop the final PDFs into `public/resumes/` with those exact filenames (or update the `resumes` array in `src/data/portfolio.ts`). Commit and push so Vercel serves them automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Adding a Headshot (Optional)
 
-## Deploy on Vercel
+The hero dossier card renders a clean typographic `KA` monogram emblem by default. To display a portrait photo instead:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Place the photo at `public/images/akshaya.jpg` (square or portrait crop recommended).
+2. Open `src/data/portfolio.ts` and change:
+   ```ts
+   avatarUrl: "/images/akshaya.jpg",
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Updating Content
+
+All copy, links, metrics, projects, skills, education, certifications, and leadership entries live in one typed file:
+
+- `src/data/portfolio.ts`
+
+Interactive SVG system schematics for all five projects live in:
+
+- `src/components/ArchitectureDiagram.tsx`
+
+## GitHub & Vercel Deployment
+
+1. **Create an empty GitHub repository** (e.g., `akshaya-portfolio`).
+2. **Attach the remote and push:**
+   ```bash
+   git remote add origin https://github.com/<your-username>/<repo-name>.git
+   git branch -M main
+   git push -u origin main
+   ```
+3. **Import in Vercel:**
+   - Go to [vercel.com/new](https://vercel.com/new) and select your GitHub repository.
+   - Keep the default Next.js build settings (`npm run build`, output `.next`).
+   - Click **Deploy**. Every future push to `main` automatically rebuilds and publishes.
