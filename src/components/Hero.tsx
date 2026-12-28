@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, Check, Copy, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Copy, Mail, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
 import { profile } from "@/data/portfolio";
 import { LatentFieldCanvas } from "./LatentFieldCanvas";
 import { ResumeMenu } from "./ResumeMenu";
+import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 import { SpotlightCard } from "./SpotlightCard";
 
 const lenses = [
@@ -152,9 +153,15 @@ export function Hero() {
                     <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
                     <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
                   </span>
-                  <span className="ml-2 font-mono text-[11px] text-ink-muted">
-                    akshaya.ai · neural-manifold
-                  </span>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-2 inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted transition-colors hover:text-accent-hover"
+                  >
+                    {profile.githubHandle}
+                    <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
+                  </a>
                 </div>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-accent-hover">
                   <span
@@ -278,16 +285,17 @@ export function Hero() {
             </div>
 
             <SpotlightCard className="rounded-2xl">
-              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 text-xs sm:px-5">
                 <a
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-ink-secondary transition-colors hover:text-accent-hover"
                 >
-                  {profile.githubHandle}
+                  <GitHubIcon className="h-3.5 w-3.5 text-accent-hover" />
+                  GitHub
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="h-3 w-3 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </a>
@@ -298,9 +306,22 @@ export function Hero() {
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-ink-secondary transition-colors hover:text-accent-hover"
                 >
-                  LinkedIn Profile
+                  <LinkedInIcon className="h-3.5 w-3.5 text-accent-hover" />
+                  LinkedIn
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="h-3 w-3 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+                <span className="h-3.5 w-px bg-border-strong" aria-hidden="true" />
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="group inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-ink-secondary transition-colors hover:text-accent-hover"
+                >
+                  <Mail className="h-3.5 w-3.5 text-accent-hover" aria-hidden="true" />
+                  Email
+                  <ArrowUpRight
+                    className="h-3 w-3 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </a>

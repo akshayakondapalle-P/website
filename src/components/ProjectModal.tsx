@@ -1,10 +1,11 @@
 "use client";
 
-import { CheckCircle2, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Mail, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
-import type { ProjectItem } from "@/data/portfolio";
+import { profile, type ProjectItem } from "@/data/portfolio";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
+import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -180,6 +181,38 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     {project.domain}
                   </span>
                 </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-surface-elevated px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-hover"
+                  >
+                    <GitHubIcon className="h-3.5 w-3.5 text-accent-hover" />
+                    GitHub
+                    <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-surface-elevated px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-hover"
+                  >
+                    <LinkedInIcon className="h-3.5 w-3.5 text-accent-hover" />
+                    LinkedIn
+                    <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
+                  </a>
+                </div>
+                <a
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent(`Regarding ${project.title}`)}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-bg transition-opacity hover:opacity-90"
+                >
+                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  Discuss this system
+                </a>
               </div>
             </div>
           </motion.div>

@@ -58,7 +58,7 @@ export default function OpenGraphImage() {
                 fontWeight: 500,
               }}
             >
-              akshaya.ai · portfolio
+              github.com/KAkshaya21
             </div>
           </div>
           <div
