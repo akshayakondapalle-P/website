@@ -4,6 +4,7 @@ import { ExperienceSection } from "@/components/ExperienceSection";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { SignalFlowStrip } from "@/components/SignalFlowStrip";
 import { SkillsSection } from "@/components/SkillsSection";
 
 export default function HomePage() {
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <Hero />
+        <SignalFlowStrip />
         <ExperienceSection />
         <ProjectsSection />
         <SkillsSection />

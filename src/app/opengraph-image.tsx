@@ -92,14 +92,12 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "38px",
-              background: "linear-gradient(90deg, #818CF8 0%, #38BDF8 100%)",
-              backgroundClip: "text",
               color: "#818CF8",
               fontWeight: 600,
               letterSpacing: "-0.02em",
             }}
           >
-            Building Intelligent AI &amp; Data Systems.
+            Building intelligent AI &amp; data systems.
           </div>
           <div
             style={{
@@ -119,7 +117,7 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            background: "rgba(12,15,23,0.85)",
+            background: "rgba(12,15,23,0.88)",
             border: "1px solid rgba(255,255,255,0.1)",
             borderRadius: "18px",
             padding: "22px 32px",
@@ -147,7 +145,7 @@ export default function OpenGraphImage() {
               <div
                 style={{
                   fontSize: "13px",
-                  color: "#64748B",
+                  color: "#7F8EA4",
                   textTransform: "uppercase",
                   letterSpacing: "0.1em",
                 }}

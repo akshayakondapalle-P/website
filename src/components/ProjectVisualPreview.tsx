@@ -4,15 +4,15 @@ import type { DiagramId } from "@/data/portfolio";
 
 const moodGradients: Record<DiagramId, string> = {
   "popqa-rag":
-    "radial-gradient(ellipse 80% 70% at 70% 20%, rgba(99,102,241,0.22), transparent 70%), radial-gradient(ellipse 60% 60% at 15% 85%, rgba(56,189,248,0.14), transparent 70%)",
+    "radial-gradient(ellipse 80% 70% at 70% 20%, rgba(99,102,241,0.24), transparent 70%), radial-gradient(ellipse 60% 60% at 15% 85%, rgba(56,189,248,0.16), transparent 70%)",
   "ahng-gan":
-    "radial-gradient(ellipse 80% 70% at 28% 25%, rgba(139,92,246,0.22), transparent 70%), radial-gradient(ellipse 60% 60% at 85% 80%, rgba(99,102,241,0.16), transparent 70%)",
+    "radial-gradient(ellipse 80% 70% at 28% 25%, rgba(139,92,246,0.24), transparent 70%), radial-gradient(ellipse 60% 60% at 85% 80%, rgba(99,102,241,0.18), transparent 70%)",
   "medical-ai":
-    "radial-gradient(ellipse 80% 70% at 65% 20%, rgba(56,189,248,0.2), transparent 70%), radial-gradient(ellipse 60% 60% at 20% 80%, rgba(20,184,166,0.14), transparent 70%)",
+    "radial-gradient(ellipse 80% 70% at 65% 20%, rgba(56,189,248,0.22), transparent 70%), radial-gradient(ellipse 60% 60% at 20% 80%, rgba(20,184,166,0.15), transparent 70%)",
   smartcart:
-    "radial-gradient(ellipse 80% 70% at 75% 20%, rgba(59,130,246,0.2), transparent 70%), radial-gradient(ellipse 60% 60% at 20% 85%, rgba(16,185,129,0.14), transparent 70%)",
+    "radial-gradient(ellipse 80% 70% at 75% 20%, rgba(59,130,246,0.22), transparent 70%), radial-gradient(ellipse 60% 60% at 20% 85%, rgba(16,185,129,0.14), transparent 70%)",
   "rl-engine":
-    "radial-gradient(ellipse 80% 70% at 30% 20%, rgba(56,189,248,0.18), transparent 70%), radial-gradient(ellipse 60% 60% at 80% 80%, rgba(99,102,241,0.18), transparent 70%)",
+    "radial-gradient(ellipse 80% 70% at 30% 20%, rgba(56,189,248,0.2), transparent 70%), radial-gradient(ellipse 60% 60% at 80% 80%, rgba(99,102,241,0.18), transparent 70%)",
 };
 
 export function ProjectVisualPreview({

@@ -1,22 +1,36 @@
 "use client";
 
 import { Download, Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { ResumeMenu } from "./ResumeMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navLinks = [
-  { href: "#experience", id: "experience", label: "Experience" },
-  { href: "#projects", id: "projects", label: "Projects" },
-  { href: "#capabilities", id: "capabilities", label: "Stack" },
-  { href: "#credentials", id: "credentials", label: "Credentials" },
+  { href: "#experience", id: "experience", index: "01", label: "Experience" },
+  { href: "#projects", id: "projects", index: "02", label: "Projects" },
+  { href: "#capabilities", id: "capabilities", index: "03", label: "Stack" },
+  { href: "#credentials", id: "credentials", index: "04", label: "Credentials" },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 280,
+    damping: 36,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const sections = [...navLinks.map((l) => l.id), "contact"]
@@ -46,7 +60,13 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-4 z-40 px-4 sm:px-6">
-      <div className="mx-auto max-w-5xl rounded-2xl border border-border-strong bg-surface/75 shadow-lg shadow-black/15 backdrop-blur-2xl">
+      <div
+        className={`relative mx-auto max-w-5xl rounded-2xl border backdrop-blur-2xl transition-all duration-300 ${
+          scrolled
+            ? "border-border-strong bg-surface/88 shadow-xl shadow-black/25"
+            : "border-border bg-surface/70 shadow-lg shadow-black/15"
+        }`}
+      >
         <div className="flex h-14 items-center justify-between px-3 sm:px-4">
           {/* Brand lockup */}
           <a
@@ -54,7 +74,7 @@ export function Navbar() {
             className="group flex items-center gap-2.5 text-ink transition-opacity hover:opacity-90"
           >
             <span
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg font-mono text-xs font-semibold tracking-wider text-white shadow-sm"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-accent-border font-mono text-xs font-semibold tracking-wider text-white shadow-sm"
               style={{
                 background:
                   "linear-gradient(135deg, var(--accent) 0%, var(--accent-cyan) 100%)",
@@ -62,8 +82,13 @@ export function Navbar() {
             >
               {profile.monogram}
             </span>
-            <span className="font-display text-sm font-semibold tracking-tight">
-              {profile.shortName}
+            <span className="flex items-baseline gap-1">
+              <span className="font-display text-sm font-semibold tracking-tight">
+                {profile.shortName}
+              </span>
+              <span className="font-serif text-sm italic text-ink-muted">
+                · AI
+              </span>
             </span>
           </a>
 
@@ -78,11 +103,10 @@ export function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                    isActive
-                      ? "text-ink"
-                      : "text-ink-secondary hover:text-ink"
-                  }`}
+                  className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${isActive
+                    ? "text-ink"
+                    : "text-ink-secondary hover:text-ink"
+                    }`}
                 >
                   {isActive && (
                     <motion.span
@@ -96,6 +120,13 @@ export function Navbar() {
                       aria-hidden="true"
                     />
                   )}
+                  <span
+                    className={`relative z-10 font-mono text-[9.5px] tabular-nums ${
+                      isActive ? "text-accent-hover" : "text-ink-muted"
+                    }`}
+                  >
+                    {link.index}
+                  </span>
                   <span className="relative z-10">{link.label}</span>
                 </a>
               );
@@ -146,12 +177,14 @@ export function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-surface-muted ${
-                      activeId === link.id
-                        ? "bg-accent-soft text-accent-hover"
-                        : "text-ink-secondary hover:text-ink"
-                    }`}
+                    className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-surface-muted ${activeId === link.id
+                      ? "bg-accent-soft text-accent-hover"
+                      : "text-ink-secondary hover:text-ink"
+                      }`}
                   >
+                    <span className="font-mono text-[10px] text-ink-muted tabular-nums">
+                      {link.index}
+                    </span>
                     {link.label}
                   </a>
                 ))}
@@ -186,6 +219,20 @@ export function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
+        {/* Hairline scroll progress bar */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mx-3 h-[1.5px] overflow-hidden rounded-full sm:mx-4"
+        >
+          <motion.div
+            className="h-full w-full origin-left"
+            style={{
+              scaleX: smoothProgress,
+              background:
+                "linear-gradient(90deg, var(--accent) 0%, var(--accent-cyan) 100%)",
+            }}
+          />
+        </div>
       </div>
     </header>
   );

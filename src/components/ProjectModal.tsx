@@ -50,8 +50,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-border-strong bg-surface/95 shadow-2xl shadow-black/50 backdrop-blur-2xl"
+            className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface/95 shadow-2xl shadow-black/50 backdrop-blur-2xl"
           >
+            {/* Subtle top accent hairline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none h-[2px] w-full shrink-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent 0%, var(--accent) 30%, var(--accent-cyan) 70%, transparent 100%)",
+              }}
+            />
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-border bg-bg/70 px-6 py-5 sm:px-8">
               <div className="min-w-0">
@@ -91,12 +100,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="rounded-2xl border border-border bg-surface-elevated/80 px-4 py-3.5"
+                    className="rounded-xl border border-border bg-surface-elevated/85 px-4 py-3.5"
                   >
-                    <div className="font-display text-lg font-bold text-ink tabular-nums">
+                    <div className="font-serif text-2xl font-normal leading-none text-ink tabular-nums">
                       {m.value}
                     </div>
-                    <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                    <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
                       {m.label}
                     </div>
                   </div>

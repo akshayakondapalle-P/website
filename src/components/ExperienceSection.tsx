@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { experience } from "@/data/portfolio";
+import { SectionHeader } from "./SectionHeader";
 import { SpotlightCard } from "./SpotlightCard";
 
 const stageMeta = [
@@ -13,255 +14,354 @@ const stageMeta = [
 ];
 
 function StageLineArt({ index }: { index: number }) {
-  const accentStroke = {
-    stroke: "var(--accent-hover)",
-    strokeWidth: 1.6,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    fill: "none",
-  };
-  const cyanStroke = {
-    stroke: "var(--accent-cyan)",
-    strokeWidth: 1.6,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    fill: "none",
-  };
-  const mutedProps = {
-    stroke: "var(--border-strong)",
-    strokeWidth: 1.25,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    fill: "none",
-  };
-
   return (
     <svg
-      viewBox="0 0 240 156"
-      className="h-36 w-full max-w-[240px]"
+      viewBox="0 0 420 190"
+      className="h-44 w-full max-w-[420px] sm:h-48"
       aria-hidden="true"
     >
+      <defs>
+        <linearGradient id={`exp-stage-grad-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="var(--accent)" />
+          <stop offset="100%" stopColor="var(--accent-cyan)" />
+        </linearGradient>
+        <filter id={`exp-stage-glow-${index}`} x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
       {index === 0 && (
         <>
-          <motion.rect
-            x="10"
-            y="62"
-            width="44"
-            height="32"
-            rx="8"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.45 }}
-            {...mutedProps}
+          {/* Incoming query node */}
+          <rect
+            x="14"
+            y="73"
+            width="68"
+            height="44"
+            rx="10"
+            fill="var(--surface-elevated)"
+            stroke="var(--border-strong)"
+            strokeWidth="1.2"
           />
-          <motion.rect
-            x="80"
-            y="52"
-            width="52"
-            height="52"
+          <text x="48" y="92" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontWeight="600" fontFamily="var(--font-mono)">
+            QUERY
+          </text>
+          <text x="48" y="106" textAnchor="middle" fill="var(--ink-muted)" fontSize="7.5" fontFamily="var(--font-mono)">
+            BI Prompt
+          </text>
+
+          {/* Curved paths */}
+          <path d="M 82 95 H 126" stroke={`url(#exp-stage-grad-${index})`} strokeWidth="1.8" fill="none" />
+          <path d="M 222 80 C 254 80, 256 38, 294 38" stroke="var(--accent-cyan)" strokeWidth="1.4" fill="none" opacity="0.85" />
+          <path d="M 222 95 H 294" stroke="var(--accent-hover)" strokeWidth="1.5" fill="none" opacity="0.9" />
+          <path d="M 222 110 C 254 110, 256 152, 294 152" stroke="var(--accent-cyan)" strokeWidth="1.4" fill="none" opacity="0.85" />
+
+          {/* Moving photon packets */}
+          <circle r="2.8" fill="var(--accent-cyan)" filter={`url(#exp-stage-glow-${index})`} className="motion-reduce:hidden">
+            <animateMotion dur="2.1s" repeatCount="indefinite" path="M 82 95 H 126" />
+          </circle>
+          <circle r="2.6" fill="var(--accent-cyan)" filter={`url(#exp-stage-glow-${index})`} className="motion-reduce:hidden">
+            <animateMotion dur="2.4s" begin="0.2s" repeatCount="indefinite" path="M 222 80 C 254 80, 256 38, 294 38" />
+          </circle>
+          <circle r="2.6" fill="var(--accent-hover)" filter={`url(#exp-stage-glow-${index})`} className="motion-reduce:hidden">
+            <animateMotion dur="2.0s" begin="0.7s" repeatCount="indefinite" path="M 222 95 H 294" />
+          </circle>
+          <circle r="2.6" fill="var(--accent-cyan)" filter={`url(#exp-stage-glow-${index})`} className="motion-reduce:hidden">
+            <animateMotion dur="2.6s" begin="1.1s" repeatCount="indefinite" path="M 222 110 C 254 110, 256 152, 294 152" />
+          </circle>
+
+          {/* Pulsing priority router core */}
+          <rect
+            x="120"
+            y="53"
+            width="108"
+            height="84"
+            rx="16"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="1"
+            opacity="0.35"
+            className="animate-pulse-soft"
+          />
+          <rect
+            x="126"
+            y="59"
+            width="96"
+            height="72"
             rx="12"
             fill="var(--accent-soft)"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            stroke="var(--accent)"
-            strokeWidth="1.5"
+            stroke={`url(#exp-stage-grad-${index})`}
+            strokeWidth="1.6"
           />
-          <motion.path
-            d="M54 78 H80 M132 64 H158 L170 36 H182 M132 78 H182 M132 92 H158 L170 120 H182"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.65, delay: 0.14 }}
-            {...cyanStroke}
-          />
-          {[22, 64, 106].map((y, idx) => (
-            <motion.rect
-              key={y}
-              x="182"
-              y={y}
-              width="46"
-              height="28"
-              rx="8"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.4, delay: 0.25 + idx * 0.08 }}
-              {...mutedProps}
-            />
-          ))}
-          <text
-            x="106"
-            y="81"
-            textAnchor="middle"
-            fill="var(--accent-hover)"
-            fontSize="8.5"
-            fontFamily="var(--font-mono)"
-          >
+          <text x="174" y="88" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontWeight="700" fontFamily="var(--font-mono)">
+            PRIORITY
+          </text>
+          <text x="174" y="102" textAnchor="middle" fill="var(--accent-hover)" fontSize="9.5" fontWeight="700" fontFamily="var(--font-mono)">
             ROUTER
           </text>
-          <text x="205" y="39" textAnchor="middle" fill="var(--ink-secondary)" fontSize="7.5" fontFamily="var(--font-mono)">
-            GEM
+          <text x="174" y="117" textAnchor="middle" fill="var(--ink-muted)" fontSize="7.2" fontFamily="var(--font-mono)">
+            Token Queue
           </text>
-          <text x="205" y="81" textAnchor="middle" fill="var(--ink-secondary)" fontSize="7.5" fontFamily="var(--font-mono)">
-            GPT
-          </text>
-          <text x="205" y="123" textAnchor="middle" fill="var(--ink-secondary)" fontSize="7.5" fontFamily="var(--font-mono)">
-            COH
-          </text>
+
+          {/* Target LLM chips */}
+          {[
+            { y: 18, label: "Gemini 1.5 Pro", sub: "Long Context", tone: "var(--accent-cyan)" },
+            { y: 75, label: "GPT-4o", sub: "Reasoning", tone: "var(--accent-hover)" },
+            { y: 132, label: "Cohere", sub: "Synthesis", tone: "var(--accent-cyan)" },
+          ].map((llm) => (
+            <g key={llm.label}>
+              <rect
+                x="294"
+                y={llm.y}
+                width="112"
+                height="40"
+                rx="10"
+                fill="var(--surface-elevated)"
+                stroke="var(--border-strong)"
+                strokeWidth="1.15"
+              />
+              <circle cx="309" cy={llm.y + 20} r="3" fill={llm.tone} />
+              <text x="320" y={llm.y + 18} fill="var(--ink)" fontSize="9.2" fontWeight="600" fontFamily="var(--font-sans)">
+                {llm.label}
+              </text>
+              <text x="320" y={llm.y + 30} fill="var(--ink-muted)" fontSize="7.3" fontFamily="var(--font-mono)">
+                {llm.sub}
+              </text>
+            </g>
+          ))}
         </>
       )}
 
       {index === 1 && (
         <>
-          <motion.path
-            d="M22 36 H76 V120 H22 Z M32 28 H86 V112"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.55 }}
-            {...mutedProps}
-          />
-          <motion.path
-            d="M48 60 H66 M48 74 H66 M48 88 H60"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.4, delay: 0.15 }}
-            {...accentStroke}
-          />
-          <motion.path
-            d="M76 78 H122"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.35, delay: 0.2 }}
-            {...cyanStroke}
-          />
-          <motion.circle
-            cx="162"
-            cy="74"
-            r="36"
-            fill="var(--accent-soft)"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.6, delay: 0.22 }}
-            stroke="var(--accent)"
-            strokeWidth="1.5"
-          />
-          <motion.path
-            d="M188 100 L214 126"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.3, delay: 0.4 }}
-            {...cyanStroke}
-          />
-          {[[150, 62], [168, 58], [176, 76], [158, 86], [146, 78]].map(([cx, cy], i) => (
-            <circle
-              key={i}
-              cx={cx}
-              cy={cy}
-              r="3"
-              fill={i % 2 === 0 ? "var(--accent-cyan)" : "var(--accent-hover)"}
-            />
+          {/* Stacked enterprise documents */}
+          <rect x="28" y="34" width="76" height="96" rx="10" fill="var(--surface-muted)" stroke="var(--border)" />
+          <rect x="21" y="42" width="76" height="96" rx="10" fill="var(--surface-elevated)" stroke="var(--border-strong)" />
+          <rect x="14" y="50" width="76" height="96" rx="10" fill="var(--surface-elevated)" stroke="var(--border-strong)" strokeWidth="1.2" />
+          <text x="52" y="72" textAnchor="middle" fill="var(--accent-hover)" fontSize="8" fontWeight="600" fontFamily="var(--font-mono)">
+            CORPUS
+          </text>
+          {[86, 100, 114, 128].map((y, idx) => (
+            <line key={y} x1="26" y1={y} x2={idx === 3 ? 62 : 78} y2={y} stroke="var(--border-strong)" strokeWidth="2.4" strokeLinecap="round" />
           ))}
+
+          {/* Pipe to BGE Embed */}
+          <path d="M 90 98 H 134" stroke={`url(#exp-stage-grad-${index})`} strokeWidth="1.6" />
+          <circle r="2.6" fill="var(--accent-cyan)" filter={`url(#exp-stage-glow-${index})`} className="motion-reduce:hidden">
+            <animateMotion dur="1.8s" repeatCount="indefinite" path="M 90 98 H 134" />
+          </circle>
+
+          {/* BGE Embed chip */}
+          <rect x="134" y="66" width="84" height="64" rx="12" fill="var(--accent-soft)" stroke={`url(#exp-stage-grad-${index})`} strokeWidth="1.5" />
+          <text x="176" y="92" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontWeight="700" fontFamily="var(--font-mono)">
+            BGE
+          </text>
+          <text x="176" y="106" textAnchor="middle" fill="var(--accent-cyan)" fontSize="8.5" fontWeight="600" fontFamily="var(--font-mono)">
+            EMBED
+          </text>
+          <text x="176" y="119" textAnchor="middle" fill="var(--ink-muted)" fontSize="6.8" fontFamily="var(--font-mono)">
+            Dense Vec
+          </text>
+
+          {/* Pipe to FAISS Vector Space */}
+          <path d="M 218 98 H 256" stroke={`url(#exp-stage-grad-${index})`} strokeWidth="1.6" />
+          <circle r="2.6" fill="var(--accent-hover)" filter={`url(#exp-stage-glow-${index})`} className="motion-reduce:hidden">
+            <animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite" path="M 218 98 H 256" />
+          </circle>
+
+          {/* FAISS Hypersphere constellation */}
+          <circle cx="328" cy="95" r="72" fill="var(--surface-elevated)" stroke="var(--border-strong)" strokeWidth="1.1" strokeDasharray="3 4" />
+          <circle cx="328" cy="95" r="56" fill="var(--accent-soft)" stroke="var(--accent-border)" strokeWidth="1.3" />
+          {/* Top-k nearest neighbor rays from query point (328, 95) */}
+          {[
+            [302, 68],
+            [354, 72],
+            [362, 112],
+            [306, 122],
+          ].map(([tx, ty], i) => (
+            <g key={i}>
+              <line x1="328" y1="95" x2={tx} y2={ty} stroke="var(--accent-cyan)" strokeWidth="1.2" opacity="0.85" />
+              <circle cx={tx} cy={ty} r="3.6" fill="var(--accent-cyan)" />
+            </g>
+          ))}
+          {[
+            [290, 96],
+            [324, 52],
+            [374, 92],
+            [336, 138],
+            [296, 140],
+          ].map(([nx, ny], i) => (
+            <circle key={i} cx={nx} cy={ny} r="2.4" fill="var(--ink-muted)" opacity="0.55" />
+          ))}
+          <circle cx="328" cy="95" r="5" fill="var(--accent)" stroke="var(--ink)" strokeWidth="1.2" filter={`url(#exp-stage-glow-${index})`} />
+          <text x="328" y="182" textAnchor="middle" fill="var(--ink-muted)" fontSize="8" fontFamily="var(--font-mono)">
+            FAISS VECTOR SPACE · TOP-K
+          </text>
         </>
       )}
 
       {index === 2 && (
         <>
-          {[28, 66, 104].map((y, idx) => (
+          {/* Source chips */}
+          {[
+            { y: 20, label: "CSV / XLSX", sub: "Batch Feeds" },
+            { y: 74, label: "PDF Docs", sub: "Extractions" },
+            { y: 128, label: "MySQL DB", sub: "Live Sync" },
+          ].map((src) => (
+            <g key={src.label}>
+              <rect
+                x="14"
+                y={src.y}
+                width="96"
+                height="42"
+                rx="10"
+                fill="var(--surface-elevated)"
+                stroke="var(--border-strong)"
+                strokeWidth="1.15"
+              />
+              <text x="62" y={src.y + 19} textAnchor="middle" fill="var(--ink)" fontSize="8.8" fontWeight="600" fontFamily="var(--font-mono)">
+                {src.label}
+              </text>
+              <text x="62" y={src.y + 32} textAnchor="middle" fill="var(--ink-muted)" fontSize="7" fontFamily="var(--font-mono)">
+                {src.sub}
+              </text>
+            </g>
+          ))}
+
+          {/* Converging ETL Bezier pipes */}
+          <path d="M 110 41 C 154 41, 152 95, 198 95" stroke="var(--accent-cyan)" strokeWidth="1.4" fill="none" />
+          <path d="M 110 95 H 198" stroke="var(--accent-hover)" strokeWidth="1.5" fill="none" />
+          <path d="M 110 149 C 154 149, 152 95, 198 95" stroke="var(--accent-cyan)" strokeWidth="1.4" fill="none" />
+
+          <circle r="2.6" fill="var(--accent-cyan)" filter={`url(#exp-stage-glow-${index})`} className="motion-reduce:hidden">
+            <animateMotion dur="2.2s" repeatCount="indefinite" path="M 110 41 C 154 41, 152 95, 198 95" />
+          </circle>
+          <circle r="2.6" fill="var(--accent-hover)" filter={`url(#exp-stage-glow-${index})`} className="motion-reduce:hidden">
+            <animateMotion dur="1.9s" begin="0.4s" repeatCount="indefinite" path="M 110 95 H 198" />
+          </circle>
+          <circle r="2.6" fill="var(--accent-cyan)" filter={`url(#exp-stage-glow-${index})`} className="motion-reduce:hidden">
+            <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 110 149 C 154 149, 152 95, 198 95" />
+          </circle>
+
+          {/* Plotly BI dashboard frame */}
+          <rect x="198" y="20" width="208" height="150" rx="14" fill="var(--surface-elevated)" stroke={`url(#exp-stage-grad-${index})`} strokeWidth="1.4" />
+          <text x="216" y="42" fill="var(--ink)" fontSize="8.8" fontWeight="700" fontFamily="var(--font-mono)">
+            PLOTLY BI
+          </text>
+          <text x="388" y="42" textAnchor="end" fill="var(--accent-cyan)" fontSize="7.6" fontFamily="var(--font-mono)">
+            LIVE KPI
+          </text>
+          <line x1="216" y1="50" x2="388" y2="50" stroke="var(--border)" />
+
+          {/* Animated vertical KPI bars */}
+          {[
+            { x: 226, h: 42, fill: "var(--surface-muted)" },
+            { x: 256, h: 58, fill: "var(--accent)" },
+            { x: 286, h: 48, fill: "var(--surface-muted)" },
+            { x: 316, h: 72, fill: "var(--accent-cyan)" },
+            { x: 346, h: 86, fill: `url(#exp-stage-grad-${index})` },
+          ].map((bar, i) => (
             <motion.rect
-              key={y}
-              x="14"
-              y={y}
-              width="52"
-              height="24"
-              rx="6"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              {...mutedProps}
+              key={bar.x}
+              x={bar.x}
+              y={148 - bar.h}
+              width="20"
+              height={bar.h}
+              rx="4"
+              fill={bar.fill}
+              initial={{ scaleY: 0 }}
+              animate={{ scaleY: 1 }}
+              transition={{ duration: 0.45, delay: 0.1 + i * 0.06, ease: "easeOut" }}
+              style={{ transformOrigin: `${bar.x + 10}px 148px` }}
             />
           ))}
-          <motion.path
-            d="M66 40 H94 L106 78 M66 78 H106 M66 116 H94 L106 78"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.55, delay: 0.15 }}
-            {...cyanStroke}
-          />
-          <motion.rect
-            x="106"
-            y="32"
-            width="118"
-            height="92"
-            rx="10"
-            fill="var(--accent-soft)"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            stroke="var(--accent)"
-            strokeWidth="1.5"
-          />
-          <motion.path
-            d="M128 104 V82 M152 104 V66 M176 104 V74 M200 104 V52"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-            stroke="var(--accent-cyan)"
-            strokeWidth="6"
+
+          {/* Trendline curve */}
+          <path
+            d="M 236 106 L 266 92 L 296 98 L 326 74 L 356 60"
+            fill="none"
+            stroke="var(--ink)"
+            strokeWidth="1.6"
             strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity="0.85"
           />
+          <circle cx="356" cy="60" r="4" fill="var(--accent-cyan)" filter={`url(#exp-stage-glow-${index})`} />
         </>
       )}
 
       {index === 3 && (
         <>
+          {/* Speech waveform cluster */}
+          <text x="58" y="42" textAnchor="middle" fill="var(--ink-muted)" fontSize="7.6" fontFamily="var(--font-mono)">
+            VOICE INPUT
+          </text>
           {[
-            [24, 66, 24, 90],
-            [38, 50, 38, 106],
-            [52, 38, 52, 118],
-            [66, 56, 66, 100],
-            [80, 44, 80, 112],
-            [94, 64, 94, 92],
-          ].map(([x1, y1, x2, y2], i) => (
-            <motion.line
-              key={i}
-              x1={x1}
-              y1={y1}
-              x2={x2}
-              y2={y2}
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.35, delay: i * 0.05 }}
-              stroke={i % 2 === 0 ? "var(--accent-cyan)" : "var(--accent-hover)"}
-              strokeWidth="3"
-              strokeLinecap="round"
+            { x: 22, h: 28 },
+            { x: 34, h: 54 },
+            { x: 46, h: 76 },
+            { x: 58, h: 46 },
+            { x: 70, h: 68 },
+            { x: 82, h: 40 },
+            { x: 94, h: 24 },
+          ].map((bar, i) => (
+            <motion.rect
+              key={bar.x}
+              x={bar.x}
+              y={96 - bar.h / 2}
+              width="5.5"
+              height={bar.h}
+              rx="3"
+              fill={i % 2 === 0 ? "var(--accent-cyan)" : "var(--accent-hover)"}
+              initial={{ scaleY: 0.3, opacity: 0.4 }}
+              animate={{ scaleY: 1, opacity: 0.95 }}
+              transition={{ duration: 0.4, delay: i * 0.05, ease: "easeOut" }}
+              style={{ transformOrigin: `${bar.x + 2.75}px 96px` }}
             />
           ))}
-          <motion.path
-            d="M104 78 H134"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.35, delay: 0.25 }}
-            {...accentStroke}
-          />
-          <motion.rect
-            x="134"
-            y="34"
-            width="88"
-            height="88"
-            rx="10"
-            fill="var(--accent-soft)"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.5, delay: 0.28 }}
-            stroke="var(--accent)"
-            strokeWidth="1.5"
-          />
-          <motion.path
-            d="M152 58 H204 M152 76 H198 M152 94 H184"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.5, delay: 0.42 }}
-            {...cyanStroke}
-          />
+
+          {/* Pipe to STT + LLM */}
+          <path d="M 106 96 H 146" stroke={`url(#exp-stage-grad-${index})`} strokeWidth="1.6" />
+          <circle r="2.6" fill="var(--accent-cyan)" filter={`url(#exp-stage-glow-${index})`} className="motion-reduce:hidden">
+            <animateMotion dur="1.7s" repeatCount="indefinite" path="M 106 96 H 146" />
+          </circle>
+
+          {/* STT + LLM chip */}
+          <rect x="146" y="64" width="84" height="64" rx="12" fill="var(--accent-soft)" stroke={`url(#exp-stage-grad-${index})`} strokeWidth="1.5" />
+          <text x="188" y="92" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontWeight="700" fontFamily="var(--font-mono)">
+            STT+LLM
+          </text>
+          <text x="188" y="108" textAnchor="middle" fill="var(--accent-cyan)" fontSize="7.4" fontFamily="var(--font-mono)">
+            Multilingual
+          </text>
+
+          {/* Pipe to Executive Report */}
+          <path d="M 230 96 H 264" stroke={`url(#exp-stage-grad-${index})`} strokeWidth="1.6" />
+          <circle r="2.6" fill="var(--accent-hover)" filter={`url(#exp-stage-glow-${index})`} className="motion-reduce:hidden">
+            <animateMotion dur="1.7s" begin="0.5s" repeatCount="indefinite" path="M 230 96 H 264" />
+          </circle>
+
+          {/* Executive Report Card */}
+          <rect x="264" y="28" width="142" height="134" rx="14" fill="var(--surface-elevated)" stroke="var(--border-strong)" strokeWidth="1.25" />
+          <text x="282" y="54" fill="var(--ink)" fontSize="8.8" fontWeight="700" fontFamily="var(--font-mono)">
+            EXEC REPORT
+          </text>
+          {/* Verified badge */}
+          <circle cx="384" cy="50" r="10" fill="rgba(16,185,129,0.18)" stroke="#10B981" strokeWidth="1.2" />
+          <path d="M 379.5 50 L 382.5 53 L 388.5 47" fill="none" stroke="#10B981" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+
+          <line x1="282" y1="68" x2="388" y2="68" stroke="var(--border)" />
+          <rect x="282" y="80" width="96" height="6" rx="3" fill="var(--accent-soft)" stroke="var(--accent-border)" strokeWidth="0.6" />
+          <line x1="282" y1="100" x2="378" y2="100" stroke="var(--border-strong)" strokeWidth="3" strokeLinecap="round" />
+          <line x1="282" y1="114" x2="364" y2="114" stroke="var(--border-strong)" strokeWidth="3" strokeLinecap="round" />
+          <line x1="282" y1="128" x2="342" y2="128" stroke="var(--border-strong)" strokeWidth="3" strokeLinecap="round" />
+          <text x="282" y="148" fill="var(--accent-cyan)" fontSize="7.4" fontFamily="var(--font-mono)">
+            READY FOR STAKEHOLDERS
+          </text>
         </>
       )}
     </svg>
@@ -272,21 +372,15 @@ export function ExperienceSection() {
   const [activeStage, setActiveStage] = useState(0);
 
   return (
-    <section id="experience" className="border-b border-border bg-bg">
+    <section id="experience" className="section-divider-glow border-b border-border bg-bg">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
-        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <span className="inline-flex items-center rounded-full border border-accent-border bg-accent-soft px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-accent-hover">
-              Experience
-            </span>
-            <h2 className="heading-balance mt-4 font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-5xl">
-              Production AI Engineering
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-ink-secondary">
-            Four production layers shipped inside an enterprise multimodal AI BI agent.
-          </p>
-        </div>
+        <SectionHeader
+          index="01"
+          eyebrow="Experience"
+          title="Production"
+          italicTitle="AI Engineering"
+          description="Four production layers shipped inside an enterprise multimodal AI BI agent."
+        />
 
         {experience.map((item) => {
           const current = item.highlights[activeStage] ?? item.highlights[0];
@@ -300,32 +394,37 @@ export function ExperienceSection() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, ease: "easeOut" }}
             >
-              <SpotlightCard className="rounded-3xl">
+              <SpotlightCard className="rounded-2xl">
                 {/* Unified Company Header Bar */}
-                <div className="flex flex-col justify-between gap-5 border-b border-border p-6 sm:p-8 lg:flex-row lg:items-center">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h3 className="font-display text-2xl font-bold tracking-tight text-ink">
-                        {item.company}
-                      </h3>
-                      <span className="rounded-full border border-accent-border bg-accent-soft px-3 py-0.5 font-mono text-[10.5px] font-medium text-accent-hover tabular-nums">
-                        {item.period}
-                      </span>
+                <div className="border-b border-border p-6 sm:p-8">
+                  <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
+                    <div className="max-w-2xl">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <h3 className="font-display text-2xl font-bold tracking-tight text-ink">
+                          {item.company}
+                        </h3>
+                        <span className="rounded-full border border-accent-border bg-accent-soft px-3 py-0.5 font-mono text-[10.5px] font-medium text-accent-hover tabular-nums">
+                          {item.period}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-sm font-medium text-ink-secondary">
+                        {item.role} · <span className="text-ink-muted">{item.location}</span>
+                      </p>
+                      <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                        {item.summary}
+                      </p>
                     </div>
-                    <p className="mt-1.5 text-sm font-medium text-ink-secondary">
-                      {item.role} · <span className="text-ink-muted">{item.location}</span>
-                    </p>
-                  </div>
 
-                  <div className="flex flex-wrap gap-1.5 lg:max-w-md lg:justify-end">
-                    {item.tech.slice(0, 7).map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-border bg-surface-elevated/80 px-2.5 py-1 font-mono text-[10.5px] text-ink-secondary"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                    <div className="flex flex-wrap gap-1.5 lg:max-w-xs lg:justify-end">
+                      {item.tech.slice(0, 7).map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-border bg-surface-elevated/80 px-2.5 py-1 font-mono text-[10.5px] text-ink-secondary transition-colors hover:border-accent-border hover:text-accent-hover"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -369,7 +468,7 @@ export function ExperienceSection() {
                             />
                           )}
                           <span
-                            className={`mt-0.5 font-mono text-xs font-medium tabular-nums ${
+                            className={`mt-0.5 font-serif text-lg italic leading-none tabular-nums ${
                               isActive ? "text-accent-hover" : "text-ink-muted"
                             }`}
                           >
@@ -403,7 +502,7 @@ export function ExperienceSection() {
                         transition={{ duration: 0.22, ease: "easeOut" }}
                         className="flex h-full flex-col justify-between gap-6"
                       >
-                        <div className="bg-grid-modern relative flex items-center justify-center overflow-hidden rounded-2xl border border-border bg-bg/60 py-6">
+                        <div className="corner-ticks bg-grid-modern relative flex items-center justify-center overflow-hidden rounded-xl border border-border bg-bg/65 py-6">
                           <div
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 opacity-60"

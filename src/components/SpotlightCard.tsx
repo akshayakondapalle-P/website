@@ -44,11 +44,18 @@ export function SpotlightCard({
       {...rest}
     >
       {spotlight && (
-        <div
-          aria-hidden="true"
-          className="spotlight-overlay pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 motion-reduce:hidden"
-          style={{ opacity: "var(--spot-opacity, 0)" }}
-        />
+        <>
+          <div
+            aria-hidden="true"
+            className="spotlight-overlay pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 motion-reduce:hidden"
+            style={{ opacity: "var(--spot-opacity, 0)" }}
+          />
+          <div
+            aria-hidden="true"
+            className="spotlight-border-overlay pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 motion-reduce:hidden"
+            style={{ opacity: "var(--spot-opacity, 0)" }}
+          />
+        </>
       )}
       <div className="relative z-10 h-full">{children}</div>
     </div>
